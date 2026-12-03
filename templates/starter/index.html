@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>__NAME__</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=block" rel="stylesheet" />
+    <link rel="stylesheet" href="kit/motion-kit.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="kit/motion-kit.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0c10; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Inter", sans-serif; color: #f4f1ea; background: #0b0c10; }
+      .scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0b0c10; }
+      .title { position: absolute; left: 0; width: 1920px; top: 380px; text-align: center; font-size: 180px; font-weight: 800; letter-spacing: -0.05em; }
+      .line { position: absolute; left: 0; width: 1920px; top: 620px; text-align: center; font-size: 48px; font-weight: 500; color: #a9adb8; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <!-- Scenes overlap by the length of the transition between them. -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.6" data-track-index="1">
+        <div class="title" id="t1">__NAME__</div>
+        <div class="line" id="l1">Replace this line with the hook.</div>
+      </div>
+      <div id="s2" class="scene clip" data-start="4" data-duration="4" data-track-index="2">
+        <div class="title" id="t2">Scene two</div>
+        <div class="line" id="l2">One idea per scene, held long enough to read.</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const mk = MK.create(tl, { root: "#root" });
+
+      mk.vignette();
+      mk.text.slam("#t1", 0.2);
+      mk.text.fadeUp("#l1", 0.9);
+      mk.transition.iris("#s1", "#s2", 4.0, { dur: 0.6 });
+      mk.text.rise("#t2", 4.3);
+      mk.text.fadeUp("#l2", 4.8);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

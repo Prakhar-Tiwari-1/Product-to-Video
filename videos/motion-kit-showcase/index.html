@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Motion Kit showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet" />
+    <link rel="stylesheet" href="kit/motion-kit.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="kit/motion-kit.js"></script>
+    <style>
+      :root { --bg: #0b0c10; --card: #16181f; --ink: #f4f1ea; --dim: #a9adb8; --amber: #ffb547; --teal: #5ad1c0; --mono: "JetBrains Mono", ui-monospace, monospace; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Inter", sans-serif; color: var(--ink); background: var(--bg); }
+      .scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      .mono { font-family: var(--mono); font-weight: 500; }
+
+      /* S1 */
+      #t1 { position: absolute; left: 0; width: 1920px; top: 300px; text-align: center; font-size: 230px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+      #sub1 { position: absolute; left: 0; width: 1920px; top: 590px; text-align: center; font-size: 44px; color: var(--amber); letter-spacing: 0.04em; }
+      #line1 { position: absolute; left: 0; width: 1920px; top: 700px; text-align: center; font-size: 40px; font-weight: 500; color: var(--dim); }
+      #line1 b { color: var(--ink); font-weight: 600; }
+
+      /* S2 */
+      #h2 { position: absolute; left: 120px; top: 96px; font-size: 104px; font-weight: 800; letter-spacing: -0.04em; }
+      .cell { position: absolute; width: 820px; height: 250px; border-radius: 28px; background: var(--card); padding: 34px 40px; }
+      .cell .k { font-size: 30px; color: var(--dim); }
+      .cell .v { font-size: 64px; font-weight: 600; letter-spacing: -0.03em; margin-top: 34px; white-space: nowrap; }
+      #c1 { left: 120px; top: 270px; } #c2 { left: 980px; top: 270px; } #c3 { left: 120px; top: 560px; } #c4 { left: 980px; top: 560px; }
+      #v2 { color: var(--amber); font-variant-numeric: tabular-nums; }
+      #v4 { font-size: 56px; color: var(--teal); }
+
+      /* S3 */
+      #br { left: 260px; top: 110px; width: 1400px; }
+      #br .mk-viewport { width: 1400px; height: 787px; }
+      #stage { width: 1920px; height: 1080px; background: #f5f5f7; color: #1d1d1f; }
+      #stage .top { position: absolute; left: 0; top: 0; width: 1920px; height: 110px; background: #fff; border-bottom: 2px solid #e4e4ea; padding: 30px 80px; font-size: 44px; font-weight: 800; letter-spacing: -0.03em; }
+      .kpi { position: absolute; top: 170px; width: 520px; height: 260px; border-radius: 28px; background: #fff; padding: 36px 40px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06); }
+      .kpi .k { font-size: 30px; color: #6e6e73; font-weight: 500; }
+      .kpi .n { font-size: 110px; font-weight: 800; letter-spacing: -0.05em; margin-top: 14px; font-variant-numeric: tabular-nums; }
+      #chart { position: absolute; left: 80px; top: 490px; width: 1760px; height: 520px; border-radius: 28px; background: #fff; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06); }
+      #chart i { position: absolute; bottom: 50px; width: 150px; border-radius: 16px 16px 0 0; background: #1d1d1f; transform-origin: 50% 100%; display: block; }
+      #chart i.hi { background: #e08a00; }
+
+      /* S4 */
+      .panel { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+      .panel .big { font-size: 260px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+      .panel .mono { font-size: 40px; }
+      #p0 { background: #14151a; } #p0 .big { font-size: 190px; }
+      #p1 { background: #ffb547; color: #14151a; } #p2 { background: #5ad1c0; color: #10201d; } #p3 { background: #5a3be0; }
+      #p4 { background: #f4f1ea; color: #14151a; } #p5 { background: #ff7186; color: #1c0a0e; }
+
+      /* S5 */
+      #ph { left: 200px; top: 170px; }
+      #ph .mk-viewport { width: 360px; height: 720px; background: linear-gradient(#1b1e27, #0f1116); }
+      #ball { position: absolute; left: 30px; top: 110px; width: 70px; height: 70px; border-radius: 50%; background: var(--amber); }
+      #floor { position: absolute; left: 0; bottom: 70px; width: 360px; height: 4px; background: #343844; }
+      #h5 { position: absolute; left: 760px; top: 250px; font-size: 150px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+      #code5 { position: absolute; left: 766px; top: 450px; font-size: 32px; color: var(--teal); }
+      #line5 { position: absolute; left: 766px; top: 540px; font-size: 44px; font-weight: 500; color: var(--dim); }
+      #meter { position: absolute; left: 766px; top: 680px; display: flex; gap: 14px; align-items: flex-end; }
+      #meter span { font-size: 34px; padding: 14px 26px; border-radius: 999px; background: var(--card); }
+      #meter span.slow { background: var(--amber); color: #14151a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1920" data-height="1080">
+      <!-- S1 : title (0 - 4.6) -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.6" data-track-index="1">
+        <div id="shake1">
+          <div id="t1">Motion Kit</div>
+        </div>
+        <div id="sub1" class="mono">DETERMINISTIC MOTION FOR HYPERFRAMES</div>
+        <div id="line1">One paused timeline. <b id="hl1">Every frame reproducible.</b></div>
+      </div>
+
+      <!-- S2 : text effects (4 - 9.6) -->
+      <div id="s2" class="scene clip" data-start="4" data-duration="5.6" data-track-index="2">
+        <div id="h2">Text that performs</div>
+        <div class="cell" id="c1"><div class="k mono">typewriter</div><div class="v" id="v1">Hello, HyperFrames.</div></div>
+        <div class="cell" id="c2"><div class="k mono">countUp</div><div class="v" id="v2">0</div></div>
+        <div class="cell" id="c3"><div class="k mono">rise</div><div class="v" id="v3">Words rise from a mask</div></div>
+        <div class="cell" id="c4"><div class="k mono">scramble</div><div class="v mono" id="v4">SEEDED RANDOMNESS</div></div>
+      </div>
+
+      <!-- S3 : camera and pointer (9 - 15) -->
+      <div id="s3" class="scene clip" data-start="9" data-duration="6" data-track-index="3">
+        <div class="mk-browser" id="br">
+          <div class="mk-chrome"><i></i><i></i><i></i><span data-layout-ignore>acme.example</span></div>
+          <div class="mk-viewport">
+            <div class="mk-stage" id="stage" data-layout-ignore>
+              <div class="top">Acme Analytics</div>
+              <div class="kpi" style="left: 80px"><div class="k">Visitors</div><div class="n">48,210</div></div>
+              <div class="kpi" id="kpi2" style="left: 700px"><div class="k">Sign-ups</div><div class="n" id="kpi2n">0</div></div>
+              <div class="kpi" style="left: 1320px"><div class="k">Churn</div><div class="n">2.1%</div></div>
+              <div id="chart">
+                <i style="left: 80px; height: 150px"></i><i style="left: 290px; height: 210px"></i><i style="left: 500px; height: 180px"></i><i style="left: 710px; height: 260px"></i>
+                <i style="left: 920px; height: 240px"></i><i style="left: 1130px; height: 320px"></i><i style="left: 1340px; height: 300px"></i><i class="hi" style="left: 1550px; height: 410px"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S4 : transitions reel (14.5 - 20.8), one transition per bar half -->
+      <div id="s4" class="scene clip" data-start="14.5" data-duration="6.3" data-track-index="4">
+        <div class="panel" id="p0"><div class="big">Transitions</div><div class="mono">mk.transition</div></div>
+        <div class="panel" id="p1"><div class="big">Wipe</div><div class="mono">wipe()</div></div>
+        <div class="panel" id="p2"><div class="big">Iris</div><div class="mono">iris()</div></div>
+        <div class="panel" id="p3"><div class="big">Push</div><div class="mono">push()</div></div>
+        <div class="panel" id="p4"><div class="big">Glitch</div><div class="mono">glitch()</div></div>
+        <div class="panel" id="p5"><div class="big">Whip</div><div class="mono">whip()</div></div>
+      </div>
+
+      <!-- S5 : time remap (20.5 - 25) -->
+      <div id="s5" class="scene clip" data-start="20.5" data-duration="4.5" data-track-index="5">
+        <div class="mk-phone" id="ph">
+          <div class="mk-viewport"><div id="ball"></div><div id="floor"></div></div>
+        </div>
+        <div id="h5">Speed ramps</div>
+        <div id="code5" class="mono">mk.remap(child, t, dur, { ease: MK.ramp(...) })</div>
+        <div id="line5">Slow motion without leaving the timeline.</div>
+        <div id="meter" class="mono"><span>100%</span><span class="slow">15%</span><span>100%</span></div>
+      </div>
+
+      <!-- sound: all generated by kit/audio/make_sfx.py -->
+      <audio id="bgm" src="assets/soundtrack.mp3" data-start="0" data-duration="25" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-impact" src="sfx/impact.mp3" data-start="0.72" data-duration="0.9" data-track-index="11" data-volume="0.6"></audio>
+      <audio id="sfx-typing" src="sfx/typing.mp3" data-start="5" data-duration="0.9" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-click" src="sfx/click.mp3" data-start="10.83" data-duration="0.08" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-pop" src="sfx/pop.mp3" data-start="12" data-duration="0.16" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="sfx-glitch" src="sfx/glitch.mp3" data-start="18.5" data-duration="0.45" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-riser" src="sfx/riser.mp3" data-start="19.75" data-duration="1" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="sfx-whoosh1" src="sfx/whoosh.mp3" data-start="3.9" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-whoosh2" src="sfx/whoosh.mp3" data-start="8.9" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-whoosh3" src="sfx/whoosh.mp3" data-start="14.45" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-whoosh4" src="sfx/whoosh.mp3" data-start="15.4" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-whoosh5" src="sfx/whoosh.mp3" data-start="16.4" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-whoosh6" src="sfx/whoosh.mp3" data-start="17.4" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-whoosh7" src="sfx/whoosh.mp3" data-start="19.4" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const mk = MK.create(tl, { root: "#root" });
+      const beat = MK.grid(120).beat; // the soundtrack is 120 bpm: beat(n) = n * 0.5 s
+
+      // whole-film overlays
+      mk.vignette({ strength: 0.45 });
+      mk.grain({ opacity: 0.1 });
+      mk.progress();
+
+      // ===== S1 : title =====
+      mk.text.slam("#t1", 0.3);
+      mk.shake("#shake1", 0.78, { amp: 16, dur: 0.45 });
+      mk.text.scramble("#sub1", 1.0, { dur: 0.9, seed: 4 });
+      mk.text.fadeUp("#line1", 1.6);
+      mk.text.highlight("#hl1", 2.1, { color: "#1f6f66", size: "100%" });
+      mk.transition.iris("#s1", "#s2", 4.0, { dur: 0.6 });
+
+      // ===== S2 : text effects =====
+      mk.text.rise("#h2", 4.15, { by: "chars", stagger: 0.02 });
+      tl.fromTo(".cell", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power3.out" }, 4.2);
+      mk.text.typewriter("#v1", 5.0, { cps: 22, caret: true, caretHold: 3 });
+      mk.text.countUp("#v2", 5.1, { to: 1284500, dur: 1.6 });
+      mk.text.rise("#v3", 5.3);
+      mk.text.scramble("#v4", 5.5, { dur: 1.1, seed: 9 });
+      mk.lowerThird(5.4, { title: "mk.text", sub: "Six effects, one line of code each", bottom: 80, hold: 3.4 });
+      mk.transition.push("#s2", "#s3", 9.0, { dur: 0.6 });
+
+      // ===== S3 : camera and pointer =====
+      const cam = mk.camera("#stage", { vw: 1400, vh: 787 });
+      const cur = mk.cursor("#stage", { x: 1500, y: 900 });
+      const spot = mk.spotlight("#stage");
+      tl.fromTo("#chart i", { scaleY: 0 }, { scaleY: 1, duration: 0.7, stagger: 0.06, ease: "power3.out" }, 9.5);
+      cur.move(9.9, "#kpi2", { dur: 0.9 }).click(10.85);
+      cam.focus(10.95, "#kpi2", { pad: 80, dur: 0.9 });
+      mk.text.countUp("#kpi2n", 11.0, { to: 3906, dur: 1.2 });
+      spot.on(11.85, "#kpi2");
+      mk.callout("#stage", 12.0, { x: 1180, y: 400, dx: -130, dy: 66, text: "+38% this week", hold: 1.7 });
+      spot.off(13.6);
+      cam.reset(13.7, { dur: 0.9 });
+      cur.move(13.7, 1620, 620, { dur: 0.9 });
+      mk.captions(
+        [
+          { t: 9.6, d: 2.3, text: "Move the pointer and click." },
+          { t: 12.0, d: 2.5, text: "The camera frames what matters." },
+        ],
+        { mode: "karaoke", bottom: 26 },
+      );
+      mk.transition.zoom("#s3", "#s4", beat(29), { dur: 0.7 });
+
+      // ===== S4 : transitions reel =====
+      const reel = [
+        ["wipe", { dir: "right", dur: 0.5 }],
+        ["iris", { dur: 0.55 }],
+        ["push", { dir: "up", dur: 0.5 }],
+        ["glitch", { dur: 0.4, seed: 5 }],
+        ["whip", { dir: "left", dur: 0.5 }],
+      ];
+      reel.forEach((r, i) => {
+        const t = beat(31 + i * 2);
+        const done = mk.transition[r[0]]("#p" + i, "#p" + (i + 1), t, r[1]);
+        tl.set("#p" + i, { opacity: 0 }, done);
+      });
+      mk.transition.slices("#s4", "#s5", 20.3, { dur: 0.9, color: "#ffb547" });
+
+      // ===== S5 : time remap =====
+      const child = gsap.timeline({ paused: true });
+      child.fromTo("#ball", { x: 0 }, { x: 230, duration: 2, ease: "none" }, 0);
+      child.fromTo("#ball", { y: 0 }, { y: 468, duration: 2, ease: "bounce.out" }, 0);
+      const bars = mk.letterbox(21.1, { ratio: 2.1 });
+      mk.tiltIn("#ph", 20.8, { rotY: -18, rotX: 6 });
+      mk.text.rise("#h5", 20.9, { by: "chars", stagger: 0.025 });
+      mk.text.typewriter("#code5", 21.3, { cps: 45 });
+      mk.text.fadeUp("#line5", 21.7);
+      tl.fromTo("#meter span", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "back.out(2)" }, 22.0);
+      mk.remap(child, 21.5, 3.0, { ease: MK.ramp([[0.25, 1], [0.5, 0.15], [0.25, 1]]) });
+      bars.off(24.4);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

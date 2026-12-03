@@ -1,0 +1,12 @@
+{
+  "name": "product-to-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "new": "node scripts/new-video.mjs",
+    "kit:sync": "node scripts/sync-kit.mjs",
+    "kit:check": "node scripts/sync-kit.mjs --check",
+    "check:all": "node scripts/all.mjs check",
+    "render:all": "node scripts/all.mjs render"
+  }
+}
