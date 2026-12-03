@@ -19,6 +19,68 @@ Click a thumbnail to open the rendered MP4.
 
 ---
 
+## Featured: Hi! Protein product walkthrough
+
+<p align="center">
+  <a href="videos/hi-protein-promo/renders/hi-protein-final.mp4">
+    <img src="docs/previews/hi-protein-promo.gif" alt="Hi! Protein: 25-second product walkthrough" width="840">
+  </a>
+  <br>
+  <sub>Silent preview. <a href="videos/hi-protein-promo/renders/hi-protein-final.mp4"><b>▶ Watch the full 1080p MP4 with sound</b></a> (25 s)</sub>
+</p>
+
+The video follows one farmer's question, "should I put a pulse into my rotation?", from the hook to the answer.
+
+| Time | Beat | On screen |
+|---|---|---|
+| 0.0–4.6 s | **Hook** | An idle-hectare counter ticks up over field tiles, then the headline *"Which pulse beats your rotation?"* slams in word by word. |
+| 4.1–21 s | **The app** | A camera flies through the real Hi-Protein interface in steps: **01** pick a field on the map, **02** set the soil, area and current 3-year rotation, then see the median gain (**+234 €/ha**), the chance of gaining (**76%**), the bad year (1 in 7), and the stress-test verdict (**+203 → +268 €/ha**). It ends on the optical-sorter haulage and the harvest people in France will eat. |
+| 20.3–25 s | **Logo** | The Hi! Protein logo reveals with the line *"French plant protein, measured."* and a *Check your parcel →* call to action. |
+
+### Prompt used to make it
+
+Paste this into Claude Code, with the [HyperFrames skills](https://github.com/heygen-com/hyperframes) installed, to make a video like this one. Swap in your own product URL and story.
+
+```text
+/hyperframes Make a 25-second, 1920×1080 product walkthrough video for Hi-Protein,
+a French plant-protein decision tool: <product URL>.
+
+Goal: show a farmer or advisor, in one continuous story, how the app answers
+"Which pulse beats my current rotation, and how much do I risk?"
+
+1. Capture the live site first: screenshots of each workflow step, the logo,
+   design tokens (colours, fonts, radii), and the real copy. Use the site's own
+   visuals and numbers. No stock imagery, no invented UI.
+
+2. Storyboard, three scenes:
+   - Hook (0–4.5 s): field-parcel tiles, a big counter for idle French farmland
+     in hectares, then a kinetic headline "Which pulse beats your rotation?",
+     one word per beat, with "pulse" in the brand green and an underline swipe.
+   - The app (4–21 s): rebuild the app UI in HTML (not flat screenshots) on a
+     tilted 3D canvas. Move a camera between cards, with numbered step captions on
+     the left: 01 pick a field on the map (real RPG parcel, map zoom),
+     02 set soil, area and 3-year rotation (dropdowns open, cursor clicks),
+     then results: median gain counting up to +234 €/ha, chance of gaining 76%,
+     the bad year (1 in 7), stress-test verdict "holds: +203 → +268 €/ha",
+     optical-sorter haulage, and how many people the harvest feeds.
+   - Logo (20–25 s): logo reveal assembled from its parts, the tagline
+     "French plant protein, measured.", and a "Check your parcel →" CTA.
+
+3. Motion: one paused, seekable GSAP timeline (deterministic, with no timers or
+   unseeded randomness). Use cursor click ripples, number count-ups,
+   spring-pressed buttons, and a soft vignette with film grain. Hits land on the
+   music's beats.
+
+4. Audio: an original upbeat, warm electronic bed, generated in code (no
+   licensed tracks), with a melodic lead and transition risers. Sync the
+   accents to the scene cuts and master to about −14 LUFS without clipping.
+
+5. Check: lint and validate, snapshot frames at every key beat, then render a
+   high-quality MP4 to renders/.
+```
+
+---
+
 ## Repository layout
 
 ```
