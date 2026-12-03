@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Prakhar Tiwari - An International Path</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;1,400&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0d0f10;
+        --surface: #171a1b;
+        --court: #252d28;
+        --line: #383d39;
+        --text: #f1eee6;
+        --muted: #b2b4af;
+        --dim: #7f8580;
+        --accent: #c7aa6b;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: #0d0f10; color: var(--text);
+        font-family: "Inter", sans-serif;
+      }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #bg { position: absolute; inset: 0; background: #0d0f10; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .stage { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .gold { color: var(--accent); }
+      .serif { font-family: "Lora", serif; font-weight: 400; }
+      .eyebrow {
+        font-size: 20px; letter-spacing: 0.2em; text-transform: uppercase;
+        color: var(--dim); font-weight: 500; white-space: nowrap;
+      }
+      .mask { overflow: hidden; display: block; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+      .mi { display: block; }
+      .ch { display: inline-block; }
+      .hair { position: absolute; background: var(--line); }
+
+      /* ---------- Beat 1 ---------- */
+      #b1-name { left: 104px; top: 236px; font-size: 214px; line-height: 0.96; font-weight: 600; letter-spacing: -0.035em; }
+      #b1-name .ln { display: block; white-space: nowrap; }
+      #b1-dot { left: 940px; top: 520px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #f1eee6 0%, #c7aa6b 38%, rgba(199,170,107,0) 70%); opacity: 0; }
+      #b1-ring { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--accent); opacity: 0; }
+      #b1-eyebrow { left: 112px; top: 718px; text-transform: none; }
+      #b1-tag { left: 108px; top: 772px; font-size: 44px; color: var(--muted); font-weight: 400; letter-spacing: -0.01em; width: 1000px; }
+      #b1-photo { left: 1190px; top: 0; width: 730px; height: 1080px; overflow: hidden; }
+      #b1-photo img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 30%; }
+      #b1-cover { position: absolute; inset: 0; background: #0d0f10; }
+      #b1-edge { left: 1186px; top: 0; width: 4px; height: 1080px; background: var(--accent); opacity: 0; }
+
+      /* ---------- Beat 2 ---------- */
+      #b2-net { left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0.5; }
+      #b2-year { left: 100px; top: 78px; font-size: 380px; line-height: 1; color: var(--accent); letter-spacing: -0.02em; }
+      #b2-head { left: 110px; top: 500px; font-size: 92px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; white-space: nowrap; }
+      #b2-sub { left: 114px; top: 628px; font-size: 34px; color: var(--muted); white-space: nowrap; }
+      #b2-q { left: 114px; top: 760px; font-size: 40px; line-height: 1.35; width: 1080px; color: var(--text); font-family: "Lora", serif; font-style: italic; }
+      #b2-photo { left: 1270px; top: 150px; width: 520px; height: 780px; border: 1px solid var(--accent); padding: 14px; background: #0d0f10; }
+      #b2-photo .in { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #b2-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+
+      /* ---------- Beat 3 ---------- */
+      #b3-head { left: 110px; top: 96px; font-size: 88px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; }
+      .b3row { left: 110px; width: 1090px; height: 200px; }
+      .b3row .num { left: 0; top: 0; font-size: 150px; line-height: 1; color: var(--accent); white-space: nowrap; }
+      .b3row .of { left: 4px; top: 150px; font-size: 26px; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+      .b3row .ttl { left: 410px; top: 14px; font-size: 46px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+      .b3row .dsc { left: 412px; top: 90px; font-size: 26px; color: var(--muted); width: 640px; line-height: 1.35; }
+      .b3row .yr { left: 412px; top: 160px; font-size: 20px; color: var(--dim); letter-spacing: 0.2em; }
+      #b3-photo { left: 1340px; top: 215px; width: 460px; height: 650px; border: 1px solid var(--accent); padding: 14px; background: #0d0f10; }
+      #b3-photo .in { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #b3-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; }
+
+      /* ---------- Beat 4: the map ---------- */
+      #mapwin {
+        left: 700px; top: 0; width: 1220px; height: 1080px; overflow: hidden; background: #0d0f10;
+        background-image: radial-gradient(circle, #262b28 1.4px, transparent 1.8px);
+        background-size: 34px 34px;
+      }
+      #cam { position: absolute; left: 0; top: 0; width: 3280px; height: 2800px; transform-origin: 0 0; }
+      #mapsvg { position: absolute; left: 0; top: 0; width: 3280px; height: 2800px; }
+      .land { stroke-width: 1px; vector-effect: non-scaling-stroke; fill: #181b1c; stroke: #2c312e; }
+      .land.v { fill: #232b25; stroke: #3c4a3e; }
+      #route-glow { fill: none; stroke: #c7aa6b; stroke-width: 1.2px; vector-effect: non-scaling-stroke; opacity: 0.55; }
+      #route-dots { fill: none; stroke: #c7aa6b; stroke-width: 4px; vector-effect: non-scaling-stroke; stroke-dasharray: 0.01 11; stroke-linecap: round; }
+      .pinwrap { position: absolute; width: 0; height: 0; }
+      .pring { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #c7aa6b; opacity: 0; }
+      .pdot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #c7aa6b; box-shadow: 0 0 0 3px rgba(199,170,107,0.25); opacity: 0; }
+      .pstem { position: absolute; left: 0; top: -1px; height: 2px; background: #c7aa6b; transform-origin: 0 50%; opacity: 0; }
+      .pbadge { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #f1eee6; border: 2px solid #c7aa6b; overflow: hidden; opacity: 0; display: flex; align-items: center; justify-content: center; }
+      .pbadge img { width: 74%; height: 74%; object-fit: contain; }
+      .plabel { position: absolute; left: -90px; top: 16px; width: 180px; text-align: center; font-size: 17px; font-weight: 500; color: #f1eee6; letter-spacing: 0.02em; opacity: 0; text-shadow: 0 1px 6px #0d0f10, 0 0 3px #0d0f10; }
+      #trav { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+      #trav i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #f1eee6; box-shadow: 0 0 0 5px rgba(199,170,107,0.5), 0 0 30px 12px rgba(199,170,107,0.5); }
+      #b4-edge { left: 699px; top: 0; width: 1px; height: 1080px; background: rgba(199,170,107,0.35); }
+      #b4-panel { left: 0; top: 0; width: 700px; height: 1080px; background: #0d0f10; }
+      #b4-eyebrow { left: 96px; top: 96px; }
+      #b4-title { left: 94px; top: 140px; font-size: 68px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; width: 560px; }
+      #b4-sub { left: 98px; top: 306px; font-size: 25px; color: var(--muted); width: 540px; line-height: 1.35; }
+      .card { left: 96px; top: 430px; width: 540px; height: 330px; opacity: 0; }
+      .card .cb { left: 0; top: 0; width: 92px; height: 92px; border-radius: 50%; background: #f1eee6; border: 2px solid #c7aa6b; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .card .cb img { width: 72%; height: 72%; object-fit: contain; }
+      .card .cn { right: 0; top: 4px; font-size: 20px; color: var(--dim); letter-spacing: 0.2em; }
+      .card .co { left: 0; top: 122px; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; width: 540px; }
+      .card .cr { left: 2px; top: 228px; font-size: 24px; color: var(--muted); width: 520px; line-height: 1.3; }
+      .card .cd { left: 2px; top: 292px; font-size: 22px; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+      #b4-tbar { left: 96px; top: 940px; width: 540px; height: 2px; background: var(--line); }
+      #b4-tfill { left: 96px; top: 940px; width: 540px; height: 2px; background: var(--accent); transform-origin: 0 50%; }
+      #b4-tmark { left: 90px; top: 933px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px 4px rgba(199,170,107,0.5); }
+      .b4-yr { top: 966px; font-size: 18px; color: var(--dim); letter-spacing: 0.1em; }
+      .stat { left: 96px; width: 600px; opacity: 0; }
+      .stat .sn { left: 0; top: 0; font-size: 124px; line-height: 1; color: var(--accent); white-space: nowrap; }
+      .stat .sl { top: 66px; font-size: 38px; color: var(--text); white-space: nowrap; font-weight: 500; }
+      #b4-polaroid { left: 1560px; top: 690px; width: 270px; height: 340px; background: #f1eee6; padding: 14px 14px 56px; opacity: 0; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
+      #b4-polaroid img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+
+      /* ---------- Beat 5 ---------- */
+      .panel { position: absolute; inset: 0; opacity: 0; }
+      .big { line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+      #p5a-num { left: 96px; top: 270px; font-size: 360px; }
+      #p5a-cap { left: 108px; top: 720px; font-size: 52px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+      #p5a-note { left: 110px; top: 800px; font-size: 24px; color: var(--dim); letter-spacing: 0.04em; }
+      .chip { position: absolute; left: 1180px; width: 600px; height: 92px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; font-size: 32px; font-weight: 500; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; opacity: 0; }
+      .chip b { color: var(--accent); font-weight: 600; font-size: 36px; opacity: 0; }
+      #p5b-num { left: 96px; top: 250px; font-size: 250px; }
+      #p5b-cap { left: 108px; top: 540px; font-size: 46px; font-weight: 500; white-space: nowrap; letter-spacing: -0.02em; }
+      #p5b-h { left: 96px; top: 650px; font-size: 140px; }
+      #p5b-hl { left: 470px; top: 722px; font-size: 40px; color: var(--muted); white-space: nowrap; }
+      .gdot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--line); }
+      #p5c-txt { left: 110px; top: 330px; font-size: 62px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; width: 760px; }
+      #p5c-chip { left: 112px; top: 640px; font-size: 26px; letter-spacing: 0.14em; color: var(--accent); border: 1px solid rgba(199,170,107,0.5); border-radius: 999px; padding: 14px 28px; white-space: nowrap; }
+      #p5c-cap { left: 940px; top: 850px; font-size: 20px; color: var(--dim); letter-spacing: 0.06em; white-space: nowrap; }
+      #p5c-court { left: 940px; top: 250px; width: 880px; height: 520px; }
+      .pl { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; }
+
+      /* ---------- Beat 6 ---------- */
+      #b6-glow { left: 560px; top: 160px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(199,170,107,0.22) 0%, rgba(199,170,107,0) 70%); opacity: 0; }
+      #b6-line1 { left: 0; top: 214px; width: 1920px; text-align: center; font-size: 54px; font-weight: 500; color: var(--muted); letter-spacing: -0.02em; }
+      #b6-rule { left: 660px; top: 340px; width: 600px; height: 2px; background: var(--accent); transform-origin: 0 50%; }
+      #b6-head { left: 0; top: 380px; width: 1920px; text-align: center; font-size: 146px; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
+      #b6-mail { left: 0; top: 618px; width: 1920px; text-align: center; font-size: 52px; font-weight: 500; color: var(--accent); letter-spacing: -0.01em; }
+      #b6-chips { position: absolute; left: 0; top: 780px; width: 1920px; display: flex; justify-content: center; gap: 24px; }
+      .b6chip { height: 58px; padding: 0 28px; border: 1px solid var(--line); border-radius: 999px; font-size: 24px; color: var(--muted); display: flex; align-items: center; white-space: nowrap; opacity: 0; letter-spacing: 0.03em; }
+
+      /* ---------- Wipe ---------- */
+      #wipe { position: absolute; top: -200px; left: 0; width: 2700px; height: 1480px; background: #c7aa6b; transform: skewX(-14deg); z-index: 90; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="30">
+      <div id="bg"></div>
+
+      <!-- ================= BEAT 1 : THE NAME (0 - 3.5) ================= -->
+      <section id="b1" class="clip" data-start="0" data-duration="3.5" data-track-index="1">
+        <div id="b1-stage" class="stage">
+          <div id="b1-dot" class="abs"></div>
+          <h1 id="b1-name" class="abs">
+            <span class="ln"><span id="b1-n1">Prakhar</span><span id="b1-period" class="gold">.</span></span>
+            <span class="ln" id="b1-n2">Tiwari</span>
+          </h1>
+          <div id="b1-ring" class="abs"></div>
+          <div id="b1-eyebrow" class="abs eyebrow"><span id="b1-eb">MScT ARTIFICIAL INTELLIGENCE · ÉCOLE POLYTECHNIQUE</span></div>
+          <div id="b1-tag" class="abs"><span class="mask"><span class="mi" id="b1-tagt">AI applications &amp; technology management.</span></span></div>
+          <div id="b1-photo" class="abs"><img src="assets/photos/podium.jpg" alt="Prakhar speaking at a podium" /><div id="b1-cover"></div></div>
+          <div id="b1-edge" class="abs"></div>
+        </div>
+      </section>
+
+      <!-- ================= BEAT 2 : START WITH THE MIND (3.5 - 7.0) ================= -->
+      <section id="b2" class="clip" data-start="3.5" data-duration="3.5" data-track-index="1">
+        <div id="b2-stage" class="stage">
+          <svg id="b2-net" class="abs" viewBox="0 0 1920 1080" fill="none"></svg>
+          <div id="b2-year" class="abs serif">2018</div>
+          <div id="b2-head" class="abs"><span class="mask"><span class="mi" id="b2-headt">Start with the mind.</span></span></div>
+          <div id="b2-sub" class="abs">Cognitive Science &amp; AI · Tilburg University</div>
+          <div id="b2-q" class="abs"><span id="b2-qt">How do people learn — and what can AI learn from them?</span></div>
+          <div id="b2-photo" class="abs"><div class="in"><img src="assets/photos/poster.jpg" alt="Prakhar presenting a research poster" /></div></div>
+        </div>
+      </section>
+
+      <!-- ================= BEAT 3 : BEYOND THE CLASSROOM (7.0 - 10.5) ================= -->
+      <section id="b3" class="clip" data-start="7" data-duration="3.5" data-track-index="1">
+        <div id="b3-stage" class="stage">
+          <div id="b3-head" class="abs"><span class="mask"><span class="mi" id="b3-headt">Look beyond the classroom.</span></span></div>
+          <div id="b3r1" class="abs b3row" style="top: 270px">
+            <div class="abs num serif">1st</div>
+            <div class="abs of">of <span id="b3n1">85</span> teams</div>
+            <div class="abs ttl">Hi! Paris H!ckathon</div>
+            <div class="abs dsc">EvAluate: an agentic assistant for teachers and institutions.</div>
+            <div class="abs yr">2025</div>
+          </div>
+          <div class="hair" id="b3h1" style="left:110px; top:490px; width:1090px; height:1px"></div>
+          <div id="b3r2" class="abs b3row" style="top: 515px">
+            <div class="abs num serif">1st</div>
+            <div class="abs of">of <span id="b3n2">30</span> teams</div>
+            <div class="abs ttl">ENGAGE.EU Student Competition</div>
+            <div class="abs dsc">Digital integration of AI in society.</div>
+            <div class="abs yr">2024</div>
+          </div>
+          <div class="hair" id="b3h2" style="left:110px; top:735px; width:1090px; height:1px"></div>
+          <div id="b3r3" class="abs b3row" style="top: 760px">
+            <div class="abs num serif" style="font-size:100px; top:34px">Winner</div>
+            <div class="abs of" style="top:150px">Tilburg University Challenge</div>
+            <div class="abs ttl">NextGenVisits</div>
+            <div class="abs dsc">Facilitating the first GP consultation in the Netherlands.</div>
+            <div class="abs yr">2024</div>
+          </div>
+          <div id="b3-photo" class="abs"><div class="in"><img src="assets/photos/summit.jpg" alt="Prakhar at the U7+ presidential summit" /></div></div>
+        </div>
+      </section>
+
+      <!-- ================= BEAT 4 : THE MAP (10.5 - 22.5) ================= -->
+      <section id="b4" class="clip" data-start="10.5" data-duration="12" data-track-index="1">
+        <div id="b4-stage" class="stage">
+          <div id="mapwin" class="abs">
+            <div id="cam">
+              <svg id="mapsvg" viewBox="0 0 820 700" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <mask id="rmask" maskUnits="userSpaceOnUse" x="0" y="0" width="820" height="700">
+                    <path id="rmask-path" d="M0 0" fill="none" stroke="#ffffff" stroke-width="10" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" stroke-linecap="round" />
+                  </mask>
+                </defs>
+                <g id="lands"><!--COUNTRY_PATHS--></g>
+                <path id="route-glow" d="M0 0" mask="url(#rmask)" />
+                <path id="route-dots" d="M0 0" mask="url(#rmask)" />
+              </svg>
+              <div id="pins"></div>
+              <div id="trav"><i></i></div>
+            </div>
+          </div>
+          <div id="b4-polaroid" class="abs"><img src="assets/photos/polaroid.jpg" alt="Prakhar travelling" /></div>
+          <div id="b4-panel" class="abs"></div>
+          <div id="b4-edge" class="abs"></div>
+          <div id="b4-eyebrow" class="abs eyebrow">The journey</div>
+          <div id="b4-title" class="abs"><span class="mask"><span class="mi" id="b4-titlet">An international path.</span></span></div>
+          <div id="b4-sub" class="abs">Where the work happened, in sequence.</div>
+          <div id="b4-cards"></div>
+          <div id="b4-stats">
+            <div class="abs stat" id="st1" style="top:430px"><div class="abs sn serif" id="st1n">0</div><div class="abs sl" id="st1l" style="left:100px">countries</div></div>
+            <div class="abs stat" id="st2" style="top:575px"><div class="abs sn serif" id="st2n">0</div><div class="abs sl" id="st2l" style="left:165px">stops</div></div>
+            <div class="abs stat" id="st3" style="top:720px"><div class="abs sn serif" id="st3n" style="font-size:96px; top:14px">2022 → 2026</div></div>
+          </div>
+          <div id="b4-tbar" class="abs"></div>
+          <div id="b4-tfill" class="abs"></div>
+          <div id="b4-tmark" class="abs"></div>
+          <div class="abs b4-yr" style="left:96px">2022</div>
+          <div class="abs b4-yr" style="left:204px">2023</div>
+          <div class="abs b4-yr" style="left:312px">2024</div>
+          <div class="abs b4-yr" style="left:420px">2025</div>
+          <div class="abs b4-yr" style="left:528px">2026</div>
+        </div>
+      </section>
+
+      <!-- ================= BEAT 5 : PUT INTELLIGENCE TO WORK (22.5 - 26.5) ================= -->
+      <section id="b5" class="clip" data-start="22.5" data-duration="4" data-track-index="1">
+        <div id="b5-stage" class="stage">
+          <div id="p5a" class="panel">
+            <div class="abs eyebrow" style="left:110px; top:150px">Nabojo · AI R&amp;D engineer intern · first technical hire</div>
+            <div id="p5a-num" class="abs big serif">−90%</div>
+            <div id="p5a-cap" class="abs">pedagogy team's review load</div>
+            <div id="p5a-note" class="abs">Résumé-reported outcome</div>
+            <div class="abs eyebrow" style="left:1180px; top:180px; color:#c7aa6b">Text-rewriting pipeline · 3 products</div>
+            <div class="chip" id="p5a-c1" style="top:260px">Narrative consistency <b>✓</b></div>
+            <div class="chip" id="p5a-c2" style="top:400px">Age appropriateness <b>✓</b></div>
+            <div class="chip" id="p5a-c3" style="top:540px">Readability <b>✓</b></div>
+            <div class="abs eyebrow" style="left:1180px; top:690px">Multi-agent checks · semantic search</div>
+          </div>
+          <div id="p5b" class="panel">
+            <div class="abs eyebrow" style="left:110px; top:150px">Circana · technology consultant intern</div>
+            <div id="p5b-num" class="abs big serif">0</div>
+            <div id="p5b-cap" class="abs">product &amp; pricing points, automated</div>
+            <div id="p5b-h" class="abs big serif">0+ h</div>
+            <div id="p5b-hl" class="abs">of manual work replaced, every cycle</div>
+            <div id="p5b-grid"></div>
+          </div>
+          <div id="p5c" class="panel">
+            <div class="abs eyebrow" style="left:110px; top:150px">Selected work · computer vision</div>
+            <div id="p5c-txt" class="abs">Basketball video analytics: from game footage to a mapped view of the court.</div>
+            <div id="p5c-chip" class="abs">YOLO · DEEPSORT · HOMOGRAPHY</div>
+            <div id="p5c-court" class="abs">
+              <svg viewBox="0 0 880 520" width="880" height="520" fill="none">
+                <rect x="2" y="2" width="876" height="516" rx="8" fill="#252d28" stroke="#f1eee6" stroke-opacity="0.55" stroke-width="3" />
+                <line x1="440" y1="2" x2="440" y2="518" stroke="#f1eee6" stroke-opacity="0.55" stroke-width="3" />
+                <circle cx="440" cy="260" r="70" stroke="#f1eee6" stroke-opacity="0.55" stroke-width="3" />
+                <rect x="2" y="170" width="190" height="180" stroke="#f1eee6" stroke-opacity="0.55" stroke-width="3" />
+                <rect x="688" y="170" width="190" height="180" stroke="#f1eee6" stroke-opacity="0.55" stroke-width="3" />
+                <path d="M2 80 H110 A210 210 0 0 1 110 440 H2" stroke="#f1eee6" stroke-opacity="0.35" stroke-width="3" />
+                <path d="M878 80 H770 A210 210 0 0 0 770 440 H878" stroke="#f1eee6" stroke-opacity="0.35" stroke-width="3" />
+              </svg>
+              <div id="p5c-players"></div>
+            </div>
+            <div id="p5c-cap" class="abs">Video coordinates → court coordinates · schematic player positions</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BEAT 6 : CLOSE (26.5 - 30) ================= -->
+      <section id="b6" class="clip" data-start="26.5" data-duration="3.5" data-track-index="1">
+        <div id="b6-stage" class="stage">
+          <div id="b6-glow" class="abs"></div>
+          <div id="b6-line1" class="abs"><span class="mask"><span class="mi" id="b6-l1t">Understanding intelligence. Building what comes next.</span></span></div>
+          <div id="b6-rule" class="abs"></div>
+          <div id="b6-head" class="abs"><span id="b6-ht">Let’s put AI to work</span><span class="gold">.</span></div>
+          <div id="b6-mail" class="abs"><span id="b6-mt">prakhar.tiwari@polytechnique.edu</span></div>
+          <div id="b6-chips">
+            <div class="b6chip" id="b6c1">Paris, France</div>
+            <div class="b6chip" id="b6c2">Open to CDI / 6–8 month internships</div>
+            <div class="b6chip" id="b6c3">AI · agentic systems · data science</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- transition wipe (two layers) -->
+      <div id="wipe"></div>
+
+      <!-- ================= SFX (global start = hit moment - hit offset inside file) ================= -->
+      <audio id="sfx-hit" src="sfx/impact-bass-1.mp3" data-start="0.1" data-duration="2.12" data-track-index="20" data-volume="0.2"></audio>
+      <audio id="sfx-year" src="sfx/ping.mp3" data-start="3.85" data-duration="1.32" data-track-index="21" data-volume="0.22"></audio>
+      <audio id="sfx-r1" src="sfx/pop.mp3" data-start="7.3" data-duration="0.72" data-track-index="22" data-volume="0.2"></audio>
+      <audio id="sfx-r2" src="sfx/pop.mp3" data-start="7.8" data-duration="0.72" data-track-index="23" data-volume="0.2"></audio>
+      <audio id="sfx-r3" src="sfx/pop.mp3" data-start="8.3" data-duration="0.72" data-track-index="24" data-volume="0.2"></audio>
+      <audio id="sfx-build" src="sfx/whoosh-cinematic.mp3" data-start="4.96" data-duration="5.54" data-track-index="25" data-volume="0.5"></audio>
+      <!--PINSFX-->
+      <audio id="sfx-recap" src="sfx/sparkle.mp3" data-start="19.95" data-duration="1.8" data-track-index="40" data-volume="0.25"></audio>
+      <audio id="sfx-p1" src="sfx/ping.mp3" data-start="22.5" data-duration="1.32" data-track-index="41" data-volume="0.2"></audio>
+      <audio id="sfx-p2" src="sfx/ping.mp3" data-start="23.65" data-duration="1.32" data-track-index="42" data-volume="0.2"></audio>
+      <audio id="sfx-p3" src="sfx/click.mp3" data-start="24.95" data-duration="0.37" data-track-index="43" data-volume="0.25"></audio>
+      <audio id="sfx-out" src="sfx/whoosh.mp3" data-start="26.35" data-duration="0.57" data-track-index="44" data-volume="0.3"></audio>
+      <audio id="sfx-close" src="sfx/chime.mp3" data-start="27.43" data-duration="2.5" data-track-index="45" data-volume="0.28"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const Q = (s) => document.querySelector(s);
+        const QA = (s) => Array.from(document.querySelectorAll(s));
+
+        // ---------- helpers (all deterministic: DOM prep at load, state only via tl) ----------
+        function splitChars(el) {
+          const t = el.textContent;
+          el.textContent = "";
+          const words = t.split(" ");
+          words.forEach((w, wi) => {
+            const ws = document.createElement("span");
+            ws.style.display = "inline-block";
+            ws.style.whiteSpace = "nowrap";
+            Array.from(w).forEach((c) => {
+              const s = document.createElement("span");
+              s.className = "ch";
+              s.textContent = c;
+              ws.appendChild(s);
+            });
+            el.appendChild(ws);
+            if (wi < words.length - 1) el.appendChild(document.createTextNode(" "));
+          });
+          return Array.from(el.querySelectorAll(".ch"));
+        }
+        function countTo(sel, from, to, t0, dur, fmt) {
+          const steps = Math.max(8, Math.round(dur * 30));
+          tl.set(sel, { innerText: fmt(from) }, 0);
+          for (let i = 0; i <= steps; i++) {
+            const p = i / steps, e = 1 - Math.pow(1 - p, 3);
+            tl.set(sel, { innerText: fmt(Math.round(from + (to - from) * e)) }, t0 + dur * p);
+          }
+        }
+        function mulberry(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+        const fmtK = (n) => n.toLocaleString("en-US");
+
+        /* =====================================================================
+           BEAT 1 — THE NAME (0 – 3.5)
+           ===================================================================== */
+        const n1 = splitChars(Q("#b1-n1"));
+        const n2 = splitChars(Q("#b1-n2"));
+        const eb = splitChars(Q("#b1-eb"));
+        // ripple ring sits on the gold full stop (measured before any transform is applied)
+        {
+          const r = Q("#b1-period").getBoundingClientRect();
+          const ring = Q("#b1-ring");
+          ring.style.left = r.left + r.width / 2 - 12 + "px";
+          ring.style.top = r.top + r.height * 0.78 - 12 + "px";
+        }
+        tl.fromTo("#b1-stage", { scale: 1.16 }, { scale: 1, duration: 3.5, ease: "power1.out", transformOrigin: "30% 50%" }, 0);
+        tl.fromTo("#b1-dot", { scale: 0.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "expo.out" }, 0);
+        tl.to("#b1-dot", { scale: 16, opacity: 0, duration: 0.4, ease: "power2.out" }, 0.18);
+        tl.fromTo(n1, { y: 140, rotation: -8, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.7, ease: "back.out(1.8)", stagger: 0.04 }, 0.3);
+        tl.fromTo("#b1-period", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(3)", transformOrigin: "50% 80%" }, 0.62);
+        tl.fromTo(n2, { y: 140, rotation: 8, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.7, ease: "back.out(1.8)", stagger: 0.045 }, 0.55);
+        tl.fromTo("#b1-ring", { scale: 0.4, opacity: 0.9 }, { scale: 7, opacity: 0, duration: 0.9, ease: "power2.out" }, 0.75);
+        tl.fromTo("#b1-cover", { xPercent: 0 }, { xPercent: 101, duration: 0.8, ease: "expo.inOut" }, 0.9);
+        tl.set("#b1-edge", { opacity: 1 }, 0.9);
+        tl.fromTo("#b1-edge", { x: 0 }, { x: 730, duration: 0.8, ease: "expo.inOut" }, 0.9);
+        tl.set("#b1-edge", { opacity: 0 }, 1.75);
+        tl.fromTo("#b1-photo img", { scale: 1.18 }, { scale: 1.02, duration: 2.6, ease: "power1.out" }, 0.9);
+        tl.fromTo(eb, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.022 }, 1.5);
+        tl.fromTo("#b1-tagt", { yPercent: 115 }, { yPercent: 0, duration: 0.7, ease: "expo.out" }, 2.1);
+        tl.to("#b1-stage", { x: -90, opacity: 0, duration: 0.35, ease: "power2.in" }, 3.12);
+        tl.set("#b1-stage", { opacity: 0 }, 3.5);
+
+        /* =====================================================================
+           BEAT 2 — START WITH THE MIND (3.5 – 7.0)
+           ===================================================================== */
+        {
+          const rnd = mulberry(7);
+          const pts = [];
+          for (let i = 0; i < 20; i++) pts.push([120 + rnd() * 1680, 90 + rnd() * 900]);
+          const NS = "http://www.w3.org/2000/svg";
+          const net = Q("#b2-net");
+          const edges = [];
+          pts.forEach((p, i) => {
+            const d = pts.map((q, j) => [j, Math.hypot(p[0] - q[0], p[1] - q[1])]).filter((x) => x[0] !== i).sort((a, b) => a[1] - b[1]).slice(0, 2);
+            d.forEach((x) => { const key = Math.min(i, x[0]) + "-" + Math.max(i, x[0]); if (!edges.includes(key)) edges.push(key); });
+          });
+          edges.forEach((k, ei) => {
+            const [a, b] = k.split("-").map(Number);
+            const l = document.createElementNS(NS, "line");
+            l.setAttribute("x1", pts[a][0]); l.setAttribute("y1", pts[a][1]);
+            l.setAttribute("x2", pts[b][0]); l.setAttribute("y2", pts[b][1]);
+            l.setAttribute("stroke", "#c7aa6b"); l.setAttribute("stroke-opacity", "0.35"); l.setAttribute("stroke-width", "1.5");
+            l.setAttribute("pathLength", "1"); l.setAttribute("stroke-dasharray", "1"); l.setAttribute("stroke-dashoffset", "1");
+            l.setAttribute("class", "b2-edge");
+            net.appendChild(l);
+          });
+          pts.forEach((p) => {
+            const c = document.createElementNS(NS, "circle");
+            c.setAttribute("cx", p[0]); c.setAttribute("cy", p[1]); c.setAttribute("r", "5");
+            c.setAttribute("fill", "#c7aa6b"); c.setAttribute("opacity", "0"); c.setAttribute("class", "b2-node");
+            net.appendChild(c);
+          });
+        }
+        const b2head = Q("#b2-headt");
+        const qch = splitChars(Q("#b2-qt"));
+        tl.fromTo("#b2-stage", { scale: 1 }, { scale: 1.06, duration: 3.5, ease: "none", transformOrigin: "40% 50%" }, 3.5);
+        tl.fromTo(".b2-node", { opacity: 0 }, { opacity: 0.8, duration: 0.5, stagger: 0.04 }, 3.55);
+        tl.to(".b2-edge", { strokeDashoffset: 0, duration: 0.9, ease: "power2.out", stagger: 0.05 }, 4.1);
+        tl.fromTo("#b2-year", { opacity: 0, x: -60 }, { opacity: 0.95, x: 0, duration: 0.5, ease: "power3.out" }, 3.5);
+        countTo("#b2-year", 2018, 2022, 3.5, 0.75, (v) => String(v));
+        tl.fromTo("#b2-headt", { yPercent: 115 }, { yPercent: 0, duration: 0.7, ease: "expo.out" }, 3.95);
+        tl.fromTo("#b2-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.4);
+        tl.fromTo("#b2-photo", { opacity: 0, y: 160, rotation: 4 }, { opacity: 1, y: 0, rotation: 0, duration: 0.9, ease: "expo.out" }, 3.8);
+        tl.fromTo("#b2-photo img", { scale: 1.2 }, { scale: 1.02, duration: 3.2, ease: "power1.out" }, 3.8);
+        tl.fromTo(qch, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.032 }, 5.0);
+        tl.to("#b2-stage", { x: -90, opacity: 0, duration: 0.32, ease: "power2.in" }, 6.66);
+        tl.set("#b2-stage", { opacity: 0 }, 7.0);
+
+        /* =====================================================================
+           BEAT 3 — LOOK BEYOND THE CLASSROOM (7.0 – 10.5)
+           ===================================================================== */
+        tl.fromTo("#b3-stage", { x: 0 }, { x: -50, duration: 3.5, ease: "none" }, 7.0);
+        tl.fromTo("#b3-headt", { yPercent: 115 }, { yPercent: 0, duration: 0.7, ease: "expo.out" }, 7.0);
+        ["#b3r1", "#b3r2", "#b3r3"].forEach((r, i) => {
+          const t = 7.35 + i * 0.5;
+          tl.fromTo(r + " .num", { opacity: 0, y: 70, scale: 1.25 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.7)", transformOrigin: "0% 60%" }, t);
+          tl.fromTo([r + " .of", r + " .ttl", r + " .dsc", r + " .yr"], { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out", stagger: 0.07 }, t + 0.1);
+        });
+        tl.fromTo("#b3h1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 7.6);
+        tl.fromTo("#b3h2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 8.1);
+        countTo("#b3n1", 0, 85, 7.55, 0.7, (v) => String(v));
+        countTo("#b3n2", 0, 30, 8.05, 0.6, (v) => String(v));
+        tl.fromTo("#b3-photo", { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.9, ease: "expo.out" }, 7.55);
+        tl.fromTo("#b3-photo img", { scale: 1.2 }, { scale: 1.0, duration: 2.9, ease: "power1.out" }, 7.55);
+        tl.to("#b3-photo", { scale: 1.05, duration: 1.2, ease: "power1.inOut", transformOrigin: "50% 50%" }, 9.1);
+
+        /* =====================================================================
+           BEAT 4 — THE MAP (10.5 – 22.5)
+           ===================================================================== */
+        const K = 4;            // world px per map unit
+        const C = /*CITIES*/{}; // map units, from prakhartiwari.com/data/europe.json
+        const FX = 610, FY = 540; // focus point inside the 1220x1080 map window
+        const cam = (wx, wy, s) => ({ x: FX - s * wx, y: FY - s * wy, scale: s / K });
+        const mid = (a, b) => [(C[a][0] + C[b][0]) / 2, (C[a][1] + C[b][1]) / 2];
+
+        const STOPS = [
+          { id: "tilburg", city: "tilburg", logo: "tilburg.png", org: "Tilburg University", role: "BSc Cognitive Science & AI", date: "Aug 2022", name: "Tilburg", t: 12.0, f: mid("tilburg", "zaltbommel"), s: 6.4, bo: [-34, 30], lp: [64, 20], yr: 2022.6 },
+          { id: "circana", city: "zaltbommel", logo: "circana.svg", org: "Circana", role: "Technology Consultant Intern", date: "Nov 2023", name: "Zaltbommel", t: 12.8, f: mid("tilburg", "zaltbommel"), s: 6.9, bo: [34, -34], lp: [70, -12], yr: 2023.85 },
+          { id: "toulouse", city: "toulouse", logo: "engage.png", org: "ENGAGE.EU Summer School", role: "AI & Societal Challenges · Toulouse Capitole", date: "Jun 2024", name: "Toulouse", t: 13.6, f: C.toulouse, s: 4.8, bo: [0, -44], yr: 2024.45 },
+          { id: "barcelona", city: "barcelona", logo: "engage.png", org: "ENGAGE.EU Study Trip", role: "Ramon Llull University & ESADE", date: "Nov 2024", name: "Barcelona", t: 14.4, f: C.barcelona, s: 4.8, bo: [0, -44], yr: 2024.85 },
+          { id: "vienna", city: "vienna", logo: "wu.png", org: "WU Vienna", role: "Managing for Tomorrow · summer programme", date: "May 2025", name: "Vienna", t: 15.4, f: C.vienna, s: 4.8, bo: [0, -44], yr: 2025.4 },
+          { id: "palaiseau", city: "palaiseau", logo: "polytechnique.png", org: "École Polytechnique", role: "MScT Visual & Creative AI · MoX VP", date: "Sep 2025", name: "Palaiseau", nolab: true, t: 16.3, f: mid("palaiseau", "paris"), s: 8.2, bo: [-40, 26], yr: 2025.7 },
+          { id: "tallinn", city: "tallinn", logo: "taltech.svg", org: "TalTech · Green Deal Collider", role: "EuroTeQ programme", date: "Jan 2026", name: "Tallinn", t: 17.2, f: [C.tallinn[0], C.tallinn[1] + 40], s: 4.8, bo: [0, -44], yr: 2026.05 },
+          { id: "heilbronn", city: "heilbronn", logo: "ipai.svg", org: "IPAI Hi!ckathon", role: "Represented France · fully funded", date: "Mar 2026", name: "Heilbronn", t: 18.0, f: C.heilbronn, s: 4.8, bo: [0, -44], yr: 2026.2 },
+          { id: "paris", city: "paris", logo: "nabojo.png", org: "Nabojo", role: "AI R&D Engineer Intern · first technical hire", date: "Apr 2026", name: "Paris", nolab: true, t: 18.7, f: mid("palaiseau", "paris"), s: 8.2, bo: [40, -30], yr: 2026.3 },
+          { id: "copenhagen", city: "copenhagen", logo: "euroteq.png", org: "EuroTeQaThon · DTU", role: "Pan-European student competition", date: "Jun 2026", name: "Copenhagen", t: 19.4, f: C.copenhagen, s: 4.8, bo: [0, -44], yr: 2026.45 },
+        ];
+        // route in date order (includes the return to Tilburg and the closing Palaiseau pulse)
+        const ROUTE = [
+          { c: "tilburg", t: 12.0 }, { c: "zaltbommel", t: 12.8 }, { c: "toulouse", t: 13.6 }, { c: "barcelona", t: 14.4 },
+          { c: "tilburg", t: 14.95, pass: true }, { c: "vienna", t: 15.4 }, { c: "palaiseau", t: 16.3 }, { c: "tallinn", t: 17.2 },
+          { c: "heilbronn", t: 18.0 }, { c: "paris", t: 18.7 }, { c: "copenhagen", t: 19.4 }, { c: "palaiseau", t: 20.0 },
+        ];
+
+        // --- countries: wipe in west -> east, then visited ones light up
+        const lands = QA("#lands .land");
+        lands.forEach((p) => {
+          const b = p.getBBox();
+          const cx = (b.x + b.width / 2) / 820;
+          tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 10.55 + cx * 0.9);
+        });
+        tl.to("#lands .land.v", { fill: "#2e3a30", stroke: "#c7aa6b", duration: 0.7, ease: "power2.out" }, 11.3);
+
+        // --- route geometry (quadratic arcs, alternating bow), lengths measured once at load
+        const NS = "http://www.w3.org/2000/svg";
+        const legs = [];
+        let dFull = "";
+        for (let i = 1; i < ROUTE.length; i++) {
+          const a = C[ROUTE[i - 1].c], b = C[ROUTE[i].c];
+          const dx = b[0] - a[0], dy = b[1] - a[1], dist = Math.hypot(dx, dy) || 1;
+          const bow = (i % 2 ? 1 : -1) * Math.min(18, dist * 0.18);
+          const cx = (a[0] + b[0]) / 2 - (dy / dist) * bow, cy = (a[1] + b[1]) / 2 + (dx / dist) * bow;
+          const seg = `M${a[0]} ${a[1]} Q${cx} ${cy} ${b[0]} ${b[1]}`;
+          const tmp = document.createElementNS(NS, "path");
+          tmp.setAttribute("d", seg);
+          legs.push({ a, b, len: tmp.getTotalLength(), path: tmp, t0: ROUTE[i - 1].t, t1: ROUTE[i].t, st: ROUTE[i - 1].pass ? 0 : 0.2 });
+          dFull += (i === 1 ? "" : " ") + (i === 1 ? seg : `Q${cx} ${cy} ${b[0]} ${b[1]}`);
+        }
+        ["#route-glow", "#route-dots", "#rmask-path"].forEach((s) => Q(s).setAttribute("d", dFull));
+        const total = legs.reduce((s, l) => s + l.len, 0);
+        const full = document.createElementNS(NS, "path");
+        full.setAttribute("d", dFull);
+        const ease2 = gsap.parseEase("power2.inOut");
+
+        // --- pins (HTML, in world px)
+        const pinsEl = Q("#pins");
+        const pins = {};
+        const pinOrder = [];
+        STOPS.forEach((st) => {
+          const [wx, wy] = C[st.city];
+          const w = document.createElement("div");
+          w.className = "pinwrap";
+          w.style.left = wx * K + "px"; w.style.top = wy * K + "px";
+          const bx = st.bo[0], by = st.bo[1];
+          const len = Math.hypot(bx, by), ang = Math.atan2(by, bx) * 180 / Math.PI;
+          w.innerHTML =
+            `<div class="pring"></div><div class="pdot"></div>` +
+            `<div class="pstem" style="width:${len}px; transform: rotate(${ang}deg)"></div>` +
+            `<div class="pbadge" style="left:${bx}px; top:${by}px"><img src="assets/logos/${st.logo}" alt="" /></div>` +
+            `<div class="plabel" style="left:${(st.lp ? st.lp[0] : 0) - 90}px; top:${st.lp ? st.lp[1] : 18}px">${st.nolab ? "" : st.name}</div>`;
+          pinsEl.appendChild(w);
+          pins[st.id] = w;
+        });
+
+        // --- cards (left panel)
+        const cardsEl = Q("#b4-cards");
+        STOPS.forEach((st, i) => {
+          const d = document.createElement("div");
+          d.className = "abs card"; d.id = "card-" + st.id;
+          d.innerHTML = `<div class="abs cb"><img src="assets/logos/${st.logo}" alt="" /></div><div class="abs cn">${String(i + 1).padStart(2, "0")} / 10</div><div class="abs co">${st.org}</div><div class="abs cr">${st.role}</div><div class="abs cd">${st.date} · ${st.name}</div>`;
+          cardsEl.appendChild(d);
+        });
+
+        // --- title block
+        tl.fromTo("#b4-titlet", { yPercent: 115 }, { yPercent: 0, duration: 0.7, ease: "expo.out" }, 10.7);
+        tl.fromTo(["#b4-eyebrow", "#b4-sub"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.2 }, 10.8);
+        tl.fromTo(["#b4-tbar", "#b4-tmark", ".b4-yr"], { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.04 }, 11.1);
+        tl.set("#b4-tfill", { scaleX: 0 }, 10.5);
+        tl.set("#b4-tmark", { x: 0 }, 10.5);
+        const tx = (yr) => ((yr - 2022) / 5) * 540;
+
+        // --- camera: wide establishing, push in, follow the route, pull back
+        const wide = cam(410, 318, 2.1);
+        tl.fromTo("#cam", { x: wide.x, y: wide.y, scale: wide.scale }, { x: wide.x + 20, y: wide.y + 8, scale: wide.scale * 1.02, duration: 0.8, ease: "none" }, 10.5);
+        let prevCam = { x: wide.x + 20, y: wide.y + 8, scale: wide.scale * 1.02 };
+        let prevT = 11.3;
+        const camMove = (to, t0, t1, ease) => {
+          tl.to("#cam", { x: to.x, y: to.y, scale: to.scale, duration: t1 - t0, ease: ease || "power2.inOut" }, t0);
+          prevCam = to;
+        };
+        // first push-in
+        camMove(cam(STOPS[0].f[0], STOPS[0].f[1], STOPS[0].s), 11.3, 12.0);
+        prevT = 12.0;
+        for (let i = 1; i < STOPS.length; i++) {
+          const st = STOPS[i], p = STOPS[i - 1];
+          const tgt = cam(st.f[0], st.f[1], st.s);
+          const same = Math.abs(st.f[0] - p.f[0]) < 0.01 && Math.abs(st.f[1] - p.f[1]) < 0.01;
+          if (same) {
+            camMove(tgt, p.t + 0.2, st.t, "power1.inOut");
+          } else if (st.id === "vienna") {
+            // long hop Barcelona -> Tilburg -> Vienna: pull out through the middle, then push in
+            camMove(cam(390, 400, 2.6), 14.6, 14.98, "power2.inOut");
+            camMove(tgt, 14.98, 15.4, "power2.inOut");
+          } else {
+            camMove(tgt, p.t + 0.2, st.t, "power2.inOut");
+          }
+        }
+        // pull back to the wide recap
+        tl.to("#cam", { x: wide.x, y: wide.y, scale: wide.scale, duration: 1.0, ease: "power2.inOut" }, 19.7);
+
+        // --- route draw (mask offset), travelling dot (sampled keyframes), per leg
+        let cum = 0;
+        const dotSteps = 10;
+        legs.forEach((lg, k) => {
+          const f0 = cum / total; cum += lg.len; const f1 = cum / total;
+          const t0 = lg.t0 + lg.st, t1 = lg.t1;
+          tl.to("#rmask-path", { strokeDashoffset: 1000 * (1 - f1), duration: t1 - t0, ease: "power2.inOut" }, t0);
+          const base = (cum - lg.len);
+          // dot: x,y keyframes along the real curve at eased arc-length positions
+          const sx = (u) => { const pt = full.getPointAtLength(base + u * lg.len); return [pt.x * K, pt.y * K]; };
+          const s0 = sx(0);
+          tl.set("#trav", { x: s0[0], y: s0[1], opacity: 1 }, t0);
+          for (let i = 1; i <= dotSteps; i++) {
+            const tau = i / dotSteps;
+            const p = sx(ease2(tau));
+            tl.to("#trav", { x: p[0], y: p[1], duration: (t1 - t0) / dotSteps, ease: "none" }, t0 + ((i - 1) * (t1 - t0)) / dotSteps);
+          }
+        });
+
+        // --- pins + cards + timeline marker per stop
+        STOPS.forEach((st, i) => {
+          const w = pins[st.id];
+          const T0 = st.t - 0.1;
+          const dot = w.querySelector(".pdot"), ring = w.querySelector(".pring"), stem = w.querySelector(".pstem"), badge = w.querySelector(".pbadge"), lab = w.querySelector(".plabel");
+          tl.fromTo(dot, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(3)" }, T0);
+          tl.fromTo(ring, { scale: 0.3, opacity: 0.95 }, { scale: 3.2, opacity: 0, duration: 0.8, ease: "power2.out" }, T0);
+          tl.fromTo(stem, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, T0 + 0.05);
+          tl.fromTo(badge, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, T0 + 0.1);
+          tl.fromTo(lab, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T0 + 0.18);
+          tl.to(lab, { opacity: 0, duration: 0.3 }, T0 + 1.0);
+          // card
+          const cid = "#card-" + st.id;
+          tl.fromTo(cid, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, T0);
+          if (i < STOPS.length - 1) tl.to(cid, { opacity: 0, x: -40, duration: 0.2, ease: "power2.in" }, STOPS[i + 1].t - 0.28);
+          else tl.to(cid, { opacity: 0, x: -40, duration: 0.25, ease: "power2.in" }, 19.75);
+          // timeline marker + fill
+          const tt = i === 0 ? 12.0 : STOPS[i - 1].t + 0.2;
+          tl.to("#b4-tmark", { x: tx(st.yr), duration: Math.max(0.3, st.t - tt), ease: "power2.inOut" }, tt);
+          tl.to("#b4-tfill", { scaleX: (st.yr - 2022) / 5, duration: Math.max(0.3, st.t - tt), ease: "power2.inOut" }, tt);
+        });
+        // extra beats on the route: Tilburg (research assistant, Jan 2025) pass-through + closing Palaiseau pulse
+        {
+          const ring = pins["tilburg"].querySelector(".pring");
+          tl.fromTo(ring, { scale: 0.3, opacity: 0.8 }, { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" }, 14.9);
+          const pr = pins["palaiseau"].querySelector(".pring");
+          tl.fromTo(pr, { scale: 0.3, opacity: 0.95 }, { scale: 3.6, opacity: 0, duration: 0.8, ease: "power2.out" }, 19.95);
+          tl.fromTo(pr, { scale: 0.3, opacity: 0.95 }, { scale: 3.6, opacity: 0, duration: 0.8, ease: "power2.out" }, 20.8);
+        }
+        // photo accent drifting through the foreground on the Vienna -> Palaiseau leg
+        tl.fromTo("#b4-polaroid", { opacity: 0, x: 100, y: 80, rotation: -2 }, { opacity: 0.96, x: 0, y: 0, rotation: -7, duration: 0.5, ease: "power3.out" }, 15.45);
+        tl.to("#b4-polaroid", { x: -50, y: -70, rotation: -11, duration: 0.8, ease: "power1.inOut" }, 15.95);
+        tl.to("#b4-polaroid", { opacity: 0, duration: 0.25, ease: "power2.in" }, 16.5);
+
+        // hide travelling dot loop at the recap: dot re-runs the whole route
+        {
+          const n = 56, t0 = 20.1, t1 = 22.3;
+          const g0 = full.getPointAtLength(0);
+          tl.set("#trav", { x: g0.x * K, y: g0.y * K, opacity: 1 }, t0 - 0.02);
+          const ease1 = gsap.parseEase("power1.inOut");
+          for (let i = 1; i <= n; i++) {
+            const pt = full.getPointAtLength(ease1(i / n) * total);
+            tl.to("#trav", { x: pt.x * K, y: pt.y * K, duration: (t1 - t0) / n, ease: "none" }, t0 + ((i - 1) * (t1 - t0)) / n);
+          }
+          tl.to("#trav", { opacity: 0, duration: 0.15 }, 22.3);
+          tl.set("#trav", { opacity: 0 }, 22.5);
+        }
+        // recap stats
+        tl.fromTo("#st1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 20.0);
+        tl.fromTo("#st2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 20.25);
+        tl.fromTo("#st3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 20.5);
+        countTo("#st1n", 0, 7, 20.05, 0.6, (v) => String(v));
+        countTo("#st2n", 0, 14, 20.3, 0.7, (v) => String(v));
+        tl.to("#b4-stage", { opacity: 0, duration: 0.25, ease: "power2.in" }, 22.22);
+        tl.set("#b4-stage", { opacity: 0 }, 22.5);
+        // mild dolly during the establishing hold keeps the first frames alive
+        // (camera tweens above already cover 10.5 - 22.2 without overlap)
+
+        /* =====================================================================
+           BEAT 5 — PUT INTELLIGENCE TO WORK (22.5 – 26.5)
+           ===================================================================== */
+        // panel A: Nabojo
+        tl.fromTo("#p5a", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 22.5);
+        tl.fromTo("#p5a-num", { opacity: 0, scale: 1.35, x: -40 }, { opacity: 1, scale: 1, x: 0, duration: 0.55, ease: "expo.out", transformOrigin: "0% 60%" }, 22.55);
+        tl.fromTo(["#p5a-cap", "#p5a-note"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.12 }, 22.8);
+        ["#p5a-c1", "#p5a-c2", "#p5a-c3"].forEach((c, i) => {
+          tl.fromTo(c, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 22.6 + i * 0.2);
+          tl.fromTo(c + " b", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, 22.95 + i * 0.18);
+        });
+        tl.to("#p5a", { opacity: 0, x: -60, duration: 0.2, ease: "power2.in" }, 23.55);
+        // panel B: Circana
+        tl.fromTo("#p5b", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 23.7);
+        countTo("#p5b-num", 0, 100000, 23.75, 0.7, (v) => fmtK(v) + (v >= 100000 ? "+" : ""));
+        tl.fromTo("#p5b-num", { scale: 1.12 }, { scale: 1, duration: 0.5, ease: "power3.out", transformOrigin: "0% 60%" }, 23.75);
+        tl.fromTo("#p5b-cap", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 23.95);
+        tl.fromTo(["#p5b-h", "#p5b-hl"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.1 }, 24.15);
+        countTo("#p5b-h", 0, 15, 24.15, 0.55, (v) => v + "+ h");
+        {
+          const g = Q("#p5b-grid");
+          const cols = 12, rows = 8;
+          for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            const d = document.createElement("div");
+            d.className = "gdot gd";
+            d.style.left = 1240 + c * 52 + "px"; d.style.top = 250 + r * 62 + "px";
+            g.appendChild(d);
+          }
+        }
+        {
+          const rnd = mulberry(11);
+          const dots = QA(".gd");
+          dots.forEach((d, i) => {
+            const t = 23.8 + (i % 12) * 0.035 + Math.floor(i / 12) * 0.03 + rnd() * 0.05;
+            tl.to(d, { backgroundColor: "#c7aa6b", duration: 0.2, ease: "power2.out" }, t);
+          });
+        }
+        tl.to("#p5b", { opacity: 0, x: -60, duration: 0.2, ease: "power2.in" }, 24.8);
+        // panel C: basketball
+        tl.fromTo("#p5c", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 24.95);
+        tl.fromTo("#p5c-txt", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 25.0);
+        tl.fromTo("#p5c-chip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 25.25);
+        tl.fromTo("#p5c-cap", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 25.6);
+        {
+          const pl = Q("#p5c-players");
+          const rnd = mulberry(23);
+          const P = [];
+          for (let i = 0; i < 10; i++) {
+            const d = document.createElement("div");
+            d.className = "pl"; d.id = "pl" + i;
+            d.style.background = i < 5 ? "#c7aa6b" : "#f1eee6";
+            const x = 90 + rnd() * 700, y = 60 + rnd() * 400;
+            d.style.left = x + "px"; d.style.top = y + "px";
+            pl.appendChild(d);
+            P.push([x, y]);
+          }
+          const court = Q("#p5c-court");
+          tl.fromTo("#p5c-court", { opacity: 0, rotationX: 62, rotationZ: -14, scale: 0.78, transformPerspective: 1100 }, { opacity: 1, rotationX: 62, rotationZ: -14, scale: 0.78, duration: 0.25, ease: "power2.out" }, 25.0);
+          tl.to("#p5c-court", { rotationX: 0, rotationZ: 0, scale: 1, duration: 0.9, ease: "power3.inOut" }, 25.25);
+          P.forEach((p, i) => {
+            const ox = (rnd() - 0.5) * 140, oy = (rnd() - 0.5) * 90;
+            tl.fromTo("#pl" + i, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 25.1 + i * 0.03);
+            tl.to("#pl" + i, { x: ox, y: oy, duration: 1.3, ease: "sine.inOut" }, 25.2);
+          });
+        }
+        tl.to("#p5c", { opacity: 0, duration: 0.2, ease: "power2.in" }, 26.3);
+        tl.set("#p5c", { opacity: 0 }, 26.5);
+
+        /* =====================================================================
+           BEAT 6 — CLOSE (26.5 – 30)
+           ===================================================================== */
+        const mailCh = splitChars(Q("#b6-mt"));
+        const headCh = splitChars(Q("#b6-ht"));
+        tl.fromTo("#b6-glow", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1.05, duration: 2.4, ease: "power2.out" }, 26.6);
+        tl.to("#b6-glow", { opacity: 0.7, scale: 0.98, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 29.0);
+        tl.fromTo("#b6-l1t", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "expo.out" }, 26.65);
+        tl.fromTo("#b6-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 27.55);
+        tl.fromTo(headCh, { y: 100, opacity: 0, rotation: 5 }, { y: 0, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)", stagger: 0.03 }, 27.8);
+        tl.fromTo("#b6-head .gold", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(3)", transformOrigin: "50% 80%" }, 28.35);
+        tl.fromTo(mailCh, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.028 }, 28.55);
+        tl.fromTo(["#b6c1", "#b6c2", "#b6c3"], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.12 }, 29.0);
+        tl.to("#b6-stage", { opacity: 0, duration: 0.3, ease: "power2.in" }, 29.7);
+
+        /* =====================================================================
+           TRANSITION WIPES (gold sweep over the cut)
+           ===================================================================== */
+        // 10.5: left -> right
+        tl.set("#wipe", { x: -3000 }, 0);
+        tl.to("#wipe", { x: 2220, duration: 0.8, ease: "power3.inOut" }, 10.1);
+        // 26.5: right -> left
+        tl.set("#wipe", { x: 2220 }, 11.0);
+        tl.to("#wipe", { x: -3000, duration: 0.8, ease: "power3.inOut" }, 26.1);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "prakhar-promo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "npx --yes hyperframes@0.9.106 preview",
+    "check": "npx --yes hyperframes@0.9.106 check",
+    "render": "npx --yes hyperframes@0.9.106 render",
+    "publish": "npx --yes hyperframes@0.9.106 publish"
+  }
+}

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --page: #ffffff;
+        --tile: #f5f5f7;
+        --tile2: #ededf0;
+        --ink: #1d1d1f;
+        --ink2: #424245;
+        --muted: #6e6e73;
+        --soft: #86868b;
+        --hair: #d2d2d7;
+        --green: #30d158;
+        --green2: #8edda8;
+        --red: #ff453a;
+        --red2: #ff9a94;
+        --blue: #2c85ff;
+        --amber: #e4a11b;
+        --night: #0a0a0c;
+        --display: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
+        --text: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--page); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--text); color: var(--ink); }
+      .fill { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+      .abs { position: absolute; }
+      .display { font-family: var(--display); font-weight: 600; letter-spacing: -0.045em; }
+
+      /* ---------- background ---------- */
+      #bg { background: var(--tile); }
+      .blob { position: absolute; width: 900px; height: 900px; border-radius: 50%; filter: blur(120px); opacity: 0.55; }
+      #blobG { background: radial-gradient(circle, rgba(48, 209, 88, 0.45), rgba(48, 209, 88, 0) 70%); left: -200px; top: -250px; }
+      #blobR { background: radial-gradient(circle, rgba(255, 69, 58, 0.35), rgba(255, 69, 58, 0) 70%); left: 1200px; top: 450px; }
+      #grid { background-image: linear-gradient(rgba(29, 29, 31, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(29, 29, 31, 0.045) 1px, transparent 1px); background-size: 64px 64px; }
+
+      /* ---------- scene 1: logo intro ---------- */
+      #s1 { background: var(--night); }
+      #s1 .glow { position: absolute; left: 560px; top: 140px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 65%); }
+      #waves { position: absolute; left: 0; top: 0; }
+      .wlabel { position: absolute; font-family: var(--text); font-size: 22px; font-weight: 500; letter-spacing: 0.02em; }
+      #lblPeople { left: 120px; top: 228px; color: var(--green); }
+      #lblParl { left: 120px; top: 826px; color: var(--red); }
+      #logo1 { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; }
+      .mark { display: flex; align-items: flex-end; }
+      #logo1 .dsvg { width: 172px; height: 193px; color: #fff; overflow: visible; }
+      .word { font-family: var(--display); font-weight: 600; font-size: 250px; letter-spacing: -0.055em; line-height: 0.74; margin-left: 4px; display: flex; overflow: hidden; padding-bottom: 6px; }
+      .word span { display: inline-block; }
+      #logo1 .word { color: #fff; }
+      #tag1 { position: absolute; left: 0; width: 1920px; top: 700px; text-align: center; color: rgba(255, 255, 255, 0.72); font-size: 34px; font-weight: 500; letter-spacing: -0.01em; }
+      #wipe { position: absolute; left: 960px; top: 540px; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--tile); }
+
+      /* ---------- scene 2: the need ---------- */
+      #s2h { position: absolute; left: 0; width: 1920px; top: 110px; text-align: center; font-size: 96px; line-height: 1.0; }
+      #s2h .l2 { color: var(--soft); }
+      #s2h .ln { display: block; overflow: hidden; padding-bottom: 10px; }
+      #s2h .ln span { display: inline-block; }
+      #chart { position: absolute; left: 360px; top: 400px; width: 1200px; }
+      .row { position: relative; height: 128px; }
+      .row .name { position: absolute; left: 0; top: 30px; width: 250px; font-size: 30px; font-weight: 600; font-family: var(--display); letter-spacing: -0.02em; }
+      .bar { position: absolute; left: 270px; height: 26px; border-radius: 13px; width: 0; }
+      .bar.p { top: 22px; background: var(--ink); }
+      .bar.m { top: 58px; background: var(--hair); }
+      .row .val { position: absolute; font-size: 18px; color: var(--muted); font-weight: 500; }
+      .gapline { position: absolute; top: 18px; height: 70px; border-radius: 12px; border: 3px solid var(--red); background: rgba(255, 69, 58, 0.08); opacity: 0; }
+      .tagchip { position: absolute; top: 34px; padding: 9px 18px; border-radius: 999px; font-size: 21px; font-weight: 600; color: #fff; opacity: 0; white-space: nowrap; }
+      #legend2 { position: absolute; left: 630px; top: 920px; display: flex; gap: 42px; font-size: 22px; color: var(--muted); font-weight: 500; }
+      #legend2 i { display: inline-block; width: 22px; height: 12px; border-radius: 6px; margin-right: 10px; vertical-align: middle; }
+      .simbadge { position: absolute; padding: 8px 16px; border-radius: 999px; background: #fff1d6; color: #7a4b00; font-size: 17px; font-weight: 600; letter-spacing: 0.01em; }
+
+      /* ---------- scene 3: how ---------- */
+      #s3h { position: absolute; left: 0; width: 1920px; top: 96px; text-align: center; font-size: 84px; }
+      #s3h em { font-style: normal; color: var(--soft); }
+      .card { position: absolute; background: #fff; border-radius: 28px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.04); }
+      .src { width: 440px; height: 170px; padding: 30px 34px; }
+      .src .k { font-size: 20px; color: var(--muted); font-weight: 500; }
+      .src .t { font-family: var(--display); font-size: 42px; font-weight: 600; letter-spacing: -0.03em; margin-top: 8px; }
+      .src .ic { position: absolute; right: 30px; top: 30px; width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+      #srcA { left: 170px; top: 350px; }
+      #srcB { left: 170px; top: 620px; }
+      #flow { position: absolute; left: 0; top: 0; }
+      #mid { left: 770px; top: 380px; width: 420px; height: 380px; padding: 34px; }
+      #mid .k { font-size: 20px; color: var(--muted); font-weight: 500; }
+      #mid .t { font-family: var(--display); font-size: 42px; font-weight: 600; letter-spacing: -0.03em; margin: 6px 0 22px; }
+      .metric { display: flex; align-items: center; gap: 16px; height: 70px; border-radius: 18px; background: var(--tile); padding: 0 22px; margin-bottom: 12px; font-size: 26px; font-weight: 600; font-family: var(--display); letter-spacing: -0.02em; }
+      .metric small { font-family: var(--text); font-size: 17px; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-left: auto; }
+      .metric i { width: 14px; height: 14px; border-radius: 50%; }
+      #gauge { left: 1350px; top: 330px; width: 420px; height: 480px; padding: 34px; text-align: center; }
+      #gauge .k { font-size: 20px; color: var(--muted); font-weight: 500; text-align: left; }
+      #gauge svg { margin-top: 20px; }
+      #gaugeVal { position: absolute; left: 0; width: 420px; top: 175px; font-family: var(--display); font-size: 96px; font-weight: 600; letter-spacing: -0.05em; }
+      #gaugeSub { position: absolute; left: 0; width: 420px; top: 300px; font-size: 20px; color: var(--muted); }
+      #gaugeChip { position: absolute; left: 50%; top: 395px; transform: translateX(-50%); padding: 9px 18px; border-radius: 999px; background: #f5d4d0; color: #9b1c13; font-weight: 600; font-size: 20px; white-space: nowrap; }
+      #stanceNote { position: absolute; left: 0; width: 1920px; top: 900px; text-align: center; font-size: 24px; color: var(--muted); font-weight: 500; }
+      #stanceNote b { color: var(--ink); }
+
+      /* ---------- browser ---------- */
+      .browser { position: absolute; left: 260px; top: 176px; width: 1400px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 50px 100px rgba(0, 0, 0, 0.16), 0 8px 24px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.06); }
+      .bbar { height: 44px; background: #f2f2f4; border-bottom: 1px solid #e2e2e6; position: relative; }
+      .bbar .dots { position: absolute; left: 20px; top: 16px; display: flex; gap: 8px; }
+      .bbar .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+      .bbar .url { position: absolute; left: 500px; top: 9px; width: 400px; height: 26px; border-radius: 8px; background: #fff; font-size: 15px; color: var(--muted); text-align: center; line-height: 26px; font-weight: 500; }
+      .vp { position: relative; width: 1400px; height: 787px; overflow: hidden; background: #fff; }
+      .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+      .cam img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .cursor { position: absolute; left: 0; top: 0; width: 44px; height: 44px; }
+      .ring { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 4px solid var(--ink); opacity: 0; }
+      .hl { position: absolute; border-radius: 22px; border: 4px solid var(--red); box-shadow: 0 0 0 9999px rgba(255, 255, 255, 0); opacity: 0; }
+
+      .persona { position: absolute; left: 260px; top: 62px; display: flex; align-items: center; gap: 16px; }
+      .persona .pill { padding: 10px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+      .persona .cap { font-family: var(--display); font-size: 44px; font-weight: 600; letter-spacing: -0.035em; }
+      .persona .cap em { font-style: normal; color: var(--soft); }
+
+      #labels { position: absolute; left: 0; width: 1920px; top: 1002px; display: flex; justify-content: center; gap: 18px; }
+      .lab { display: flex; align-items: center; gap: 12px; padding: 0 24px; height: 58px; border-radius: 999px; background: #fff; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12); font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+      .lab i { width: 16px; height: 16px; border-radius: 50%; }
+      .lab small { font-family: var(--text); font-size: 17px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+
+      /* ---------- report ---------- */
+      #report { left: 1170px; top: 120px; width: 640px; height: 880px; padding: 40px 42px; border-radius: 26px; }
+      #report .rk { font-size: 17px; color: var(--muted); font-weight: 500; display: flex; justify-content: space-between; }
+      #report h3 { font-family: var(--display); font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; margin: 12px 0 20px; }
+      #report h3 em { font-style: normal; color: var(--soft); }
+      .sec { display: flex; gap: 18px; padding: 15px 0; border-top: 1px solid #ececf0; }
+      .sec .n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
+      .sec .b { flex: 1; }
+      .sec .h { font-family: var(--display); font-size: 25px; font-weight: 600; letter-spacing: -0.02em; }
+      .sec .d { font-size: 17px; color: var(--muted); margin-top: 4px; }
+      .chips { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+      .chips span { padding: 6px 13px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+      .sk { height: 10px; border-radius: 5px; background: var(--tile2); margin-top: 9px; }
+      #stamp { position: absolute; left: 42px; right: 42px; bottom: 34px; height: 64px; border-radius: 18px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 25px; font-weight: 600; letter-spacing: -0.02em; gap: 14px; }
+
+      /* ---------- outro ---------- */
+      #s6 { background: var(--page); }
+      #logo2 { position: absolute; left: 0; top: 270px; width: 1920px; display: flex; justify-content: center; }
+      #logo2 .dsvg { width: 158px; height: 177px; color: var(--ink); overflow: visible; }
+      #logo2 .word { font-size: 230px; color: var(--ink); }
+      #tag2 { position: absolute; left: 0; width: 1920px; top: 545px; text-align: center; font-size: 60px; line-height: 1.08; }
+      #tag2 em { font-style: normal; color: var(--soft); }
+      #url { position: absolute; left: 760px; top: 730px; width: 400px; height: 64px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 26px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px; }
+      #credit { position: absolute; left: 0; width: 1920px; top: 880px; display: flex; justify-content: center; align-items: center; gap: 26px; font-size: 24px; color: var(--muted); font-weight: 500; }
+      #credit img { height: 58px; }
+      #credit .sep { width: 1px; height: 40px; background: var(--hair); }
+      #flash { background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28" data-width="1920" data-height="1080">
+      <!-- persistent light background -->
+      <div id="bg" class="fill clip" data-start="0" data-duration="28" data-track-index="0">
+        <div id="grid" class="fill"></div>
+        <div id="blobG" class="blob"></div>
+        <div id="blobR" class="blob"></div>
+      </div>
+
+      <!-- ===== S1 : logo intro (0 - 4.05) ===== -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.05" data-track-index="1">
+        <div class="glow"></div>
+        <svg id="waves" width="1920" height="1080" viewBox="0 0 1920 1080">
+          <defs>
+            <linearGradient id="fadeX" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0" />
+              <stop offset="0.15" stop-color="#fff" stop-opacity="1" />
+              <stop offset="0.85" stop-color="#fff" stop-opacity="1" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <mask id="wm"><rect width="1920" height="1080" fill="url(#fadeX)" /></mask>
+          </defs>
+          <g mask="url(#wm)">
+            <path id="wA" fill="none" stroke="#30D158" stroke-width="5" stroke-linecap="round" />
+            <path id="wB" fill="none" stroke="#FF453A" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </svg>
+        <div id="lblPeople" class="wlabel">● What people ask for</div>
+        <div id="lblParl" class="wlabel">● What parliament talks about</div>
+        <div id="logo1">
+          <div class="mark">
+            <svg class="dsvg" viewBox="28 28 422 474"><path id="d1" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round" stroke-linejoin="round" d="M64 283 V428 A38 38 0 0 0 102 466 H230 C344 466 414 388 414 265 C414 142 344 64 230 64 H115 C84 64 64 86 64 113 C64 154 101 170 143 178 C191 188 211 207 211 252 V333" /></svg>
+            <div class="word" id="word1"><span>i</span><span>s</span><span>s</span><span>o</span><span>n</span><span>a</span><span>n</span><span>c</span><span>e</span></div>
+          </div>
+        </div>
+        <div id="tag1">Mapping the representation gap in Europe.</div>
+        <div id="wipe"></div>
+      </div>
+
+      <!-- ===== S2 : the need (4 - 8.1) ===== -->
+      <div id="s2" class="scene clip" data-start="4" data-duration="4.1" data-track-index="2">
+        <div id="s2h" class="display">
+          <span class="ln"><span>What people ask for.</span></span>
+          <span class="ln l2"><span>What parliament talks about.</span></span>
+        </div>
+        <div id="chart">
+          <div class="row" id="r0"><div class="name">Cost of living</div><div class="bar p"></div><div class="bar m"></div></div>
+          <div class="row" id="r1"><div class="name">Housing</div><div class="bar p"></div><div class="bar m"></div></div>
+          <div class="row" id="r2"><div class="name">Immigration</div><div class="bar p"></div><div class="bar m"></div></div>
+          <div class="row" id="r3"><div class="name">Defence</div><div class="bar p"></div><div class="bar m"></div></div>
+        </div>
+        <div id="legend2"><span><i style="background: var(--ink)"></i>Public names it a top issue</span><span><i style="background: var(--hair)"></i>Share of parliament speeches</span></div>
+        <div class="simbadge" style="left: 1480px; top: 918px">SIMULATED · illustrative</div>
+      </div>
+
+      <!-- ===== S3 : how it works (8 - 11.1) ===== -->
+      <div id="s3" class="scene clip" data-start="8" data-duration="3.1" data-track-index="3">
+        <div id="s3h" class="display">Two voices. <em>One gap score.</em></div>
+        <svg id="flow" width="1920" height="1080" viewBox="0 0 1920 1080">
+          <path id="fl1" d="M610 435 C 690 435, 700 520, 770 540" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-dasharray="8 10" />
+          <path id="fl2" d="M610 705 C 690 705, 700 620, 770 600" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-dasharray="8 10" />
+          <path id="fl3" d="M1190 570 L 1350 570" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-dasharray="8 10" />
+          <circle id="dot1" r="8" fill="#30D158" />
+          <circle id="dot2" r="8" fill="#FF453A" />
+          <circle id="dot3" r="8" fill="#1D1D1F" />
+        </svg>
+        <div class="card src" id="srcA">
+          <div class="k">Parliament</div><div class="t">Speech transcripts</div>
+          <div class="ic" style="background: #fde3e1"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF453A" stroke-width="2"><path d="M3 21h18M5 21V10M19 21V10M9 21v-8M15 21v-8M2 10l10-6 10 6" /></svg></div>
+        </div>
+        <div class="card src" id="srcB">
+          <div class="k">Public</div><div class="t">Surveys + social</div>
+          <div class="ic" style="background: #dff6e5"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f9e44" stroke-width="2"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M15.5 14.2c2.4.2 4.2 1.8 4.8 4.8" /></svg></div>
+        </div>
+        <div class="card" id="mid">
+          <div class="k">Matched scoring</div><div class="t">Per country & theme</div>
+          <div class="metric" id="m1"><i style="background: var(--ink)"></i>Attention<small>how much</small></div>
+          <div class="metric" id="m2"><i style="background: var(--green)"></i>Position<small>for / against</small></div>
+          <div class="metric" id="m3"><i style="background: var(--red)"></i>Temperature<small>calm / heated</small></div>
+        </div>
+        <div class="card" id="gauge">
+          <div class="k">Representation gap</div>
+          <svg width="352" height="200" viewBox="0 0 352 200">
+            <path d="M26 176 A150 150 0 0 1 326 176" fill="none" stroke="#EDEDF0" stroke-width="26" stroke-linecap="round" />
+            <path id="garc" d="M26 176 A150 150 0 0 1 326 176" fill="none" stroke="url(#gg)" stroke-width="26" stroke-linecap="round" />
+            <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#30D158" /><stop offset="0.5" stop-color="#E4DB9C" /><stop offset="1" stop-color="#FF453A" /></linearGradient></defs>
+          </svg>
+          <div id="gaugeVal">0.00</div>
+          <div id="gaugeSub">0 · in tune &nbsp;&nbsp;→&nbsp;&nbsp; 1 · far apart</div>
+          <div id="gaugeChip">Badly out of tune</div>
+        </div>
+        <div id="stanceNote"><b>Stance is not sentiment.</b> An angry speech can still support a policy.</div>
+      </div>
+
+      <!-- ===== S4 : citizens (11 - 17.6) ===== -->
+      <div id="s4" class="scene clip" data-start="11" data-duration="6.6" data-track-index="4">
+        <div class="persona" id="per4">
+          <div class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M15.5 14.2c2.4.2 4.2 1.8 4.8 4.8" /></svg>Citizens</div>
+          <div class="cap">Pick an issue. <em>See where parliament is out of tune.</em></div>
+        </div>
+        <div class="browser" id="br4">
+          <div class="bbar"><div class="dots"><i style="background: #ff5f57"></i><i style="background: #febc2e"></i><i style="background: #28c840"></i></div><div class="url">dissonance-two.vercel.app</div></div>
+          <div class="vp">
+            <div class="cam" id="cam4">
+              <img id="i4a" src="assets/02-map.jpg" alt="" />
+              <img id="i4b" src="assets/03-housing.jpg" alt="" />
+              <div class="hl" id="hl4" style="left: 1272px; top: 598px; width: 252px; height: 210px"></div>
+              <div class="ring" id="ring4"></div>
+              <svg class="cursor" id="cur4" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.9L4 20z" fill="#1D1D1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" /></svg>
+            </div>
+          </div>
+        </div>
+        <div id="labels">
+          <div class="lab" id="lb1"><i style="background: var(--green)"></i>Aligned<small>same direction</small></div>
+          <div class="lab" id="lb2"><i style="background: var(--red)"></i>Misrepresented<small>opposite leanings</small></div>
+          <div class="lab" id="lb3"><i style="background: var(--amber)"></i>Unrepresented<small>people care, MPs don't</small></div>
+          <div class="lab" id="lb4"><i style="background: var(--blue)"></i>Over-debated<small>MPs care, people don't</small></div>
+        </div>
+      </div>
+
+      <!-- ===== S5 : companies (17.5 - 24.1) ===== -->
+      <div id="s5" class="scene clip" data-start="17.5" data-duration="6.6" data-track-index="5">
+        <div class="persona" id="per5">
+          <div class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18" /></svg>Companies</div>
+          <div class="cap">Pick a sector. <em>Get the political climate report.</em></div>
+        </div>
+        <div class="browser" id="br5">
+          <div class="bbar"><div class="dots"><i style="background: #ff5f57"></i><i style="background: #febc2e"></i><i style="background: #28c840"></i></div><div class="url">dissonance-two.vercel.app</div></div>
+          <div class="vp">
+            <div class="cam" id="cam5">
+              <img id="i5a" src="assets/08-companies.jpg" alt="" />
+              <img id="i5b" src="assets/10-schneider.jpg" alt="" />
+              <div class="ring" id="ring5"></div>
+              <svg class="cursor" id="cur5" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.9L4 20z" fill="#1D1D1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" /></svg>
+            </div>
+          </div>
+        </div>
+        <div class="card abs" id="report">
+          <div class="rk"><span>Political climate report · one page</span><span style="color: #7a4b00; font-weight: 600">SIMULATED</span></div>
+          <h3>Data centres <em>across Europe</em></h3>
+          <div class="sec" id="rs1"><div class="n">1</div><div class="b"><div class="h">Political signal</div><div class="d">Leaning, gap, sample size, confidence</div><div class="chips"><span style="background: #e9f1e9; color: #1d7a3a">Friction 0.42 · Mixed</span><span style="background: var(--tile)">Statements ≠ decisions</span></div></div></div>
+          <div class="sec" id="rs2"><div class="n">2</div><div class="b"><div class="h">Exposure</div><div class="d">Parts of the business tied to the theme</div><div class="chips"><span style="background: var(--tile)">Permits</span><span style="background: var(--tile)">Grid access</span><span style="background: var(--tile)">Timelines</span></div></div></div>
+          <div class="sec" id="rs3"><div class="n">3</div><div class="b"><div class="h">Comparable cases</div><div class="d">Long-term effects in documented episodes</div><div class="chips"><span style="background: #dff6e5; color: #1d7a3a">Positive</span><span style="background: #fde3e1; color: #b3261e">Negative</span><span style="background: #fff1d6; color: #7a4b00">Mixed</span><span style="background: var(--tile)">No clear effect</span></div></div></div>
+          <div class="sec" id="rs4"><div class="n">4</div><div class="b"><div class="h">How firms responded</div><div class="sk" style="width: 92%"></div><div class="sk" style="width: 70%"></div></div></div>
+          <div class="sec" id="rs5"><div class="n">5</div><div class="b"><div class="h">Evidence</div><div class="d">Sources, dates, and how each case differs</div></div></div>
+          <div id="stamp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#30D158" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5" /></svg>Documented cases. No advice. No forecast.</div>
+        </div>
+      </div>
+
+      <!-- ===== S6 : outro (24 - 28) ===== -->
+      <div id="s6" class="scene clip" data-start="24" data-duration="4" data-track-index="6">
+        <div id="logo2">
+          <div class="mark">
+            <svg class="dsvg" viewBox="28 28 422 474"><path id="d2" fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round" stroke-linejoin="round" d="M64 283 V428 A38 38 0 0 0 102 466 H230 C344 466 414 388 414 265 C414 142 344 64 230 64 H115 C84 64 64 86 64 113 C64 154 101 170 143 178 C191 188 211 207 211 252 V333" /></svg>
+            <div class="word" id="word2"><span>i</span><span>s</span><span>s</span><span>o</span><span>n</span><span>a</span><span>n</span><span>c</span><span>e</span></div>
+          </div>
+        </div>
+        <div id="tag2" class="display">What people ask for. <em>What parliament talks about.</em></div>
+        <div id="url"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></svg>dissonance-two.vercel.app</div>
+        <div id="credit"><span>Hi!ckathon 2026 · Team 57</span><div class="sep"></div><img src="assets/hi-paris.png" alt="" /></div>
+      </div>
+
+      <div id="flash" class="fill clip" data-start="0" data-duration="28" data-track-index="8"></div>
+
+      <audio id="bgm" src="assets/soundtrack.mp3" data-start="0" data-duration="28" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- helpers ----------
+      const S0 = 1400 / 1920; // browser screen scale
+      const VPW = 1400, VPH = 787;
+      function camTo(cam, t, cx, cy, z, dur, ease) {
+        const s = S0 * z;
+        let x = VPW / 2 - cx * s, y = VPH / 2 - cy * s;
+        x = Math.min(0, Math.max(VPW - 1920 * s, x));
+        y = Math.min(0, Math.max(VPH - 1080 * s, y));
+        tl.to(cam, { scale: s, x: x, y: y, duration: dur, ease: ease || "power3.inOut" }, t);
+      }
+      function clickAt(ring, t, x, y) {
+        tl.set(ring, { left: x, top: y, scale: 0.3, opacity: 0.9 }, t);
+        tl.to(ring, { scale: 1.4, opacity: 0, duration: 0.5, ease: "power2.out" }, t);
+      }
+      function drawD(id, t, dur) {
+        const p = document.getElementById(id);
+        const len = p.getTotalLength();
+        tl.set(p, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 }, 0);
+        tl.set(p, { opacity: 1 }, t);
+        tl.to(p, { strokeDashoffset: 0, duration: dur, ease: "power2.inOut" }, t);
+      }
+
+      // ---------- background drift ----------
+      tl.fromTo("#blobG", { x: 0, y: 0 }, { x: 420, y: 160, duration: 28, ease: "none" }, 0);
+      tl.fromTo("#blobR", { x: 0, y: 0 }, { x: -480, y: -200, duration: 28, ease: "none" }, 0);
+
+      // ================= S1 : intro =================
+      const wA = document.getElementById("wA"), wB = document.getElementById("wB");
+      const W = { amp: 0, ph: 0, conv: 0, sx: 1 };
+      function wavePath(amp, k, ph, yOff) {
+        let d = "";
+        for (let x = 0; x <= 1920; x += 10) {
+          const env = Math.sin(Math.PI * x / 1920);
+          const cx = 960 + (x - 960) * W.sx;
+          const y = 540 + yOff + amp * env * Math.sin(x * k + ph);
+          d += (x === 0 ? "M" : "L") + cx.toFixed(1) + " " + y.toFixed(1);
+        }
+        return d;
+      }
+      function drawWaves() {
+        const off = 150 * (1 - W.conv);
+        wA.setAttribute("d", wavePath(W.amp, 0.0105, W.ph * 1.0, -off));
+        wB.setAttribute("d", wavePath(W.amp * 0.9, 0.0141, -W.ph * 1.35 + 1.2, off));
+      }
+      drawWaves();
+      tl.to(W, { amp: 110, duration: 0.7, ease: "power2.out", onUpdate: drawWaves }, 0);
+      tl.to(W, { ph: 9, duration: 1.7, ease: "none", onUpdate: drawWaves }, 0);
+      tl.to(W, { conv: 1, duration: 0.8, ease: "power2.inOut", onUpdate: drawWaves }, 0.45);
+      tl.to(W, { amp: 0, duration: 0.45, ease: "power2.in", onUpdate: drawWaves }, 0.95);
+      tl.to(W, { sx: 0, duration: 0.4, ease: "power3.in", onUpdate: drawWaves }, 1.25);
+      tl.fromTo("#lblPeople", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 0.15);
+      tl.fromTo("#lblParl", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 0.3);
+      tl.to(["#lblPeople", "#lblParl"], { opacity: 0, y: (i) => (i ? -40 : 40), duration: 0.35, ease: "power2.in" }, 0.95);
+      tl.set("#waves", { opacity: 0 }, 1.66);
+      // the D draws itself, then the word slides out of it
+      tl.set("#word1", { width: 0 }, 0);
+      drawD("d1", 1.45, 1.15);
+      
+      tl.to("#word1", { width: document.getElementById("word1").scrollWidth + 24, duration: 0.6, ease: "power3.inOut" }, 2.4);
+      tl.fromTo("#word1 span", { yPercent: 110 }, { yPercent: 0, duration: 0.45, stagger: 0.03, ease: "back.out(1.6)" }, 2.45);
+      // impact at 3.0 (music resolves)
+      tl.fromTo("#logo1 .mark", { scale: 1 }, { scale: 1.06, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1 }, 3.0);
+      tl.fromTo("#s1 .glow", { opacity: 0.3, scale: 0.6 }, { opacity: 1, scale: 1.3, duration: 0.6, ease: "power2.out" }, 3.0);
+      tl.fromTo("#tag1", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 3.05);
+      tl.to("#logo1, #tag1", { opacity: 0, scale: 0.94, duration: 0.3, ease: "power2.in" }, 3.65);
+      tl.fromTo("#wipe", { scale: 0 }, { scale: 120, duration: 0.42, ease: "power3.in" }, 3.62);
+
+      // ================= S2 : the need =================
+      tl.fromTo("#s2h .ln span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, stagger: 0.18, ease: "power4.out" }, 4.05);
+      const data = [[62, 28], [48, 14], [35, 52], [12, 41]]; // public, parliament (% , simulated)
+      const SC = 9.2; // px per %
+      data.forEach((d, i) => {
+        const r = "#r" + i;
+        tl.fromTo(r + " .name", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 4.6 + i * 0.08);
+        tl.to(r + " .bar.p", { width: d[0] * SC, duration: 0.7, ease: "power3.out" }, 4.75 + i * 0.1);
+        tl.to(r + " .bar.m", { width: d[1] * SC, duration: 0.7, ease: "power3.out" }, 4.85 + i * 0.1);
+      });
+      tl.fromTo("#legend2, #s2 .simbadge", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.0);
+      // gap highlights + labels
+      const gaps = [
+        { i: 1, txt: "Unrepresented", col: "#E4A11B" },
+        { i: 3, txt: "Over-debated", col: "#2C85FF" },
+      ];
+      gaps.forEach((g, k) => {
+        const row = document.getElementById("r" + g.i);
+        const a = Math.min(data[g.i][0], data[g.i][1]) * SC, b = Math.max(data[g.i][0], data[g.i][1]) * SC;
+        const gl = document.createElement("div");
+        gl.className = "gapline";
+        gl.style.left = 270 + a - 6 + "px";
+        gl.style.width = b - a + 12 + "px";
+        gl.style.borderColor = g.col;
+        gl.style.background = g.col + "18";
+        row.appendChild(gl);
+        const chip = document.createElement("div");
+        chip.className = "tagchip";
+        chip.textContent = g.txt;
+        chip.style.background = g.col;
+        chip.style.left = 270 + Math.max(data[g.i][0], data[g.i][1]) * SC + 30 + "px";
+        row.appendChild(chip);
+        tl.fromTo(gl, { opacity: 0, scaleX: 0.6 }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "back.out(2)" }, 6.0 + k * 0.6);
+        tl.fromTo(chip, { opacity: 0, x: -16, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, 6.05 + k * 0.6);
+      });
+      tl.to("#r0, #r2", { opacity: 0.35, duration: 0.4 }, 6.0);
+      // exit
+      tl.to("#s2h, #chart, #legend2, #s2 .simbadge", { y: -60, opacity: 0, filter: "blur(10px)", duration: 0.4, stagger: 0.04, ease: "power2.in" }, 7.65);
+
+      // ================= S3 : how it works =================
+      tl.fromTo("#s3h", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 8.05);
+      tl.fromTo("#srcA, #srcB", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.12, ease: "power3.out" }, 8.15);
+      tl.fromTo("#mid", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 8.6);
+      tl.fromTo("#flow path", { opacity: 0 }, { opacity: 0.35, duration: 0.3 }, 8.5);
+      ["#m1", "#m2", "#m3"].forEach((m, i) => tl.fromTo(m, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, 9.0 + i * 0.5 - 0.05));
+      // travelling dots along connectors
+      function along(dot, path, t, dur) {
+        const p = document.getElementById(path), L = p.getTotalLength();
+        const o = { v: 0 };
+        const upd = () => { const pt = p.getPointAtLength(o.v * L); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y); };
+        upd();
+        tl.fromTo(o, { v: 0 }, { v: 1, duration: dur, ease: "power1.inOut", onUpdate: upd, immediateRender: false }, t);
+      }
+      const d1 = document.getElementById("dot1"), d2 = document.getElementById("dot2"), d3 = document.getElementById("dot3");
+      tl.set([d1, d2, d3], { opacity: 0 }, 0);
+      tl.set([d1, d2], { opacity: 1 }, 8.55);
+      along(d1, "fl1", 8.55, 0.6); along(d2, "fl2", 8.55, 0.6);
+      along(d1, "fl1", 9.25, 0.6); along(d2, "fl2", 9.25, 0.6);
+      tl.set(d3, { opacity: 1 }, 9.9);
+      along(d3, "fl3", 9.9, 0.4);
+      tl.fromTo("#gauge", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 9.6);
+      const garc = document.getElementById("garc"), GL = garc.getTotalLength();
+      tl.set(garc, { strokeDasharray: GL, strokeDashoffset: GL }, 0);
+      const gv = { v: 0 };
+      tl.to(gv, { v: 0.27, duration: 0.7, ease: "power2.out", onUpdate: () => { document.getElementById("gaugeVal").textContent = gv.v.toFixed(2); } }, 10.05);
+      tl.to(garc, { strokeDashoffset: GL * (1 - 0.27 / 0.45 * 0.9), duration: 0.7, ease: "power2.out" }, 10.05);
+      tl.fromTo("#gaugeChip", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 10.55);
+      tl.fromTo("#stanceNote", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35 }, 9.4);
+      tl.to("#s3 > *", { opacity: 0, scale: 1.08, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, 10.75);
+
+      // ================= S4 : citizens =================
+      tl.fromTo("#per4", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 11.05);
+      tl.fromTo("#br4", { opacity: 0, y: 160, scale: 0.92, rotationX: 14, transformPerspective: 1600 }, { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.7, ease: "power3.out" }, 11.0);
+      tl.set("#cam4", { scale: S0, x: 0, y: 0 }, 0);
+      tl.set("#i4b", { opacity: 0 }, 0);
+      tl.set("#cur4", { x: 1250, y: 800 }, 0);
+      tl.to("#cur4", { x: 780, y: 205, duration: 1.15, ease: "power3.inOut" }, 11.75);
+      clickAt("#ring4", 13.0, 790, 213);
+      tl.to("#cur4", { scale: 0.85, duration: 0.07, yoyo: true, repeat: 1 }, 12.95);
+      tl.to("#i4b", { opacity: 1, duration: 0.35, ease: "power2.out" }, 13.05);
+      tl.to("#cur4", { x: 1180, y: 640, duration: 0.8, ease: "power3.inOut" }, 13.3);
+      camTo("#cam4", 13.45, 1160, 600, 1.42, 1.0);
+      tl.fromTo("#hl4", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 14.3);
+      tl.to("#cur4", { x: 1430, y: 700, duration: 0.5, ease: "power2.inOut" }, 14.25);
+      camTo("#cam4", 15.0, 960, 560, 1.0, 0.9);
+      tl.to("#hl4", { opacity: 0, duration: 0.3 }, 15.0);
+      ["#lb1", "#lb2", "#lb3", "#lb4"].forEach((l, i) => tl.fromTo(l, { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 15.2 + i * 0.25));
+      tl.to("#labels", { y: -78, duration: 0.6, ease: "power3.out" }, 15.2);
+      tl.to("#br4", { y: -40, duration: 0.6, ease: "power3.out" }, 15.2);
+      // exit: push left
+      tl.to("#br4, #per4, #labels", { x: -1920, duration: 0.55, ease: "power3.in" }, 17.0);
+
+      // ================= S5 : companies =================
+      tl.fromTo("#br5", { x: 1920 }, { x: 0, duration: 0.6, ease: "power3.out" }, 17.45);
+      tl.fromTo("#per5", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 17.55);
+      tl.set("#cam5", { scale: S0, x: 0, y: 0 }, 0);
+      tl.set("#i5b", { opacity: 0 }, 0);
+      tl.set("#cur5", { x: 1300, y: 800 }, 0);
+      tl.set("#report", { opacity: 0 }, 0);
+      tl.to("#cur5", { x: 965, y: 465, duration: 1.0, ease: "power3.inOut" }, 18.25);
+      clickAt("#ring5", 19.4, 978, 476);
+      tl.to("#cur5", { scale: 0.85, duration: 0.07, yoyo: true, repeat: 1 }, 19.35);
+      tl.fromTo("#i5b", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 19.45);
+      tl.to("#cur5", { x: 1290, y: 925, duration: 0.95, ease: "power3.inOut" }, 19.9);
+      clickAt("#ring5", 21.0, 1300, 935);
+      tl.to("#cur5", { scale: 0.85, duration: 0.07, yoyo: true, repeat: 1 }, 20.95);
+      // report pops out of the CTA
+      tl.to("#br5", { x: -300, scale: 0.8, opacity: 0.55, filter: "blur(2px)", duration: 0.7, ease: "power3.inOut" }, 21.1);
+      tl.to("#per5", { opacity: 0.0, duration: 0.3 }, 21.1);
+      tl.fromTo("#report", { opacity: 0, y: 380, x: -200, scale: 0.4, rotation: -6 }, { opacity: 1, y: 0, x: 0, scale: 1, rotation: 0, duration: 0.75, ease: "back.out(1.3)" }, 21.1);
+      ["#rs1", "#rs2", "#rs3", "#rs4", "#rs5"].forEach((r, i) => tl.fromTo(r, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 21.5 + i * 0.13));
+      tl.fromTo("#stamp", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 22.2);
+      tl.to("#s5 > *", { scale: 0.9, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 23.65);
+
+      // ================= S6 : outro =================
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 23.92);
+      tl.to("#flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, 24.04);
+      tl.set("#word2", { width: 0 }, 0);
+      drawD("d2", 24.0, 0.75);
+      
+      tl.to("#word2", { width: document.getElementById("word2").scrollWidth + 24, duration: 0.55, ease: "power3.inOut" }, 24.6);
+      tl.fromTo("#word2 span", { yPercent: 110 }, { yPercent: 0, duration: 0.4, stagger: 0.03, ease: "back.out(1.6)" }, 24.62);
+      tl.fromTo("#tag2", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 25.2);
+      tl.fromTo("#url", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 25.6);
+      tl.fromTo("#credit", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 25.85);
+      tl.fromTo("#logo2", { scale: 1 }, { scale: 1.025, duration: 2.6, ease: "none" }, 25.2);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
