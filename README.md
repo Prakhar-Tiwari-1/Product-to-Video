@@ -67,7 +67,7 @@ Goal: show a farmer or advisor, in one continuous story, how the app answers
      "French plant protein, measured.", and a "Check your parcel →" CTA.
 
 3. Motion: one paused, seekable GSAP timeline (deterministic, with no timers or
-   unseeded randomness). Use cursor click ripples, number count-ups,
+   unseeded randomness). Use an animated cursor with clicks, number count-ups,
    spring-pressed buttons, and a soft vignette with film grain. Hits land on the
    music's beats.
 
