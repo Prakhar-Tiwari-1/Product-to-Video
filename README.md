@@ -13,6 +13,7 @@ Each video is a self-contained HyperFrames project. The usual workflow is to cap
 | <a href="videos/dissonance-demo/renders/dissonance-demo.mp4"><img src="docs/previews/dissonance-demo.jpg" width="320"></a> | [**Dissonance**](videos/dissonance-demo) | Hackathon pitch demo for a platform that maps where Europe's representation gaps are: housing, energy, immigration, polarisation and corporate alignment. Uses a procedural soundtrack whose dissonant intro resolves when the logo appears. | 28 s |
 | <a href="videos/hi-protein-promo/renders/hi-protein-final.mp4"><img src="docs/previews/hi-protein-promo.jpg" width="320"></a> | [**Hi! Protein**](videos/hi-protein-promo) | Product walkthrough of a French plant-protein field-mapping tool: click a real RPG parcel, read its soil, then see the crop rotation with a pulse in year 2. Includes a logo reveal, map zooms and animated data. | 25 s |
 | <a href="videos/prakhar-promo/renders/prakhar-promo.mp4"><img src="docs/previews/prakhar-promo.jpg" width="320"></a> | [**Prakhar Tiwari: portfolio**](videos/prakhar-promo) | Personal-site story covering education, awards, an animated route across 14 stops in Europe on a real map, and work highlights. Built from the site's own design tokens. | 30 s |
+| <a href="videos/motion-kit-showcase/renders/motion-kit-showcase.mp4"><img src="docs/previews/motion-kit-showcase.jpg" width="320"></a> | [**Motion Kit showcase**](videos/motion-kit-showcase) | Tour of the shared [Motion Kit](kit/README.md): text effects, a virtual camera with pointer, spotlight and callout, a reel of transitions cut on the beat, karaoke captions and a speed ramp. Sound effects and music are generated in code. | 25 s |
 | <img src="docs/previews/design-canvas-demo.jpg" width="320"> | [**Design canvas demo**](videos/design-canvas-demo) | Starter composition: a logo assembles, then a collaborative design canvas with live multiplayer cursors, then the logo outro. Shows how sub-compositions are split into separate scene files. | 20 s |
 
 Click a thumbnail to open the rendered MP4.
@@ -81,11 +82,44 @@ Goal: show a farmer or advisor, in one continuous story, how the app answers
 
 ---
 
+## Motion Kit
+
+`kit/` holds one script and one stylesheet of helpers that every new video can share, so a composition no longer has to rewrite its own camera, click, count-up or caption code:
+
+```js
+const mk = MK.create(tl, { root: "#root" });
+mk.text.slam("#title", 0.3);                      // text: slam, rise, typewriter, countUp, scramble, highlight
+const cam = mk.camera("#stage", { vw: 1400, vh: 787 });
+cam.focus(11, "#card");                           // camera: to, focus, reset, shake, kenBurns, parallax
+mk.cursor("#stage").move(10, "#card").click(10.9);
+mk.transition.iris("#s1", "#s2", 4.0);            // 13 transitions
+mk.captions(cues, { mode: "karaoke" });           // captions, lower thirds, letterbox, grain, progress bar
+mk.remap(child, 21.5, 3, { ease: MK.ramp([[0.25, 1], [0.5, 0.15], [0.25, 1]]) }); // speed ramps
+```
+
+The full reference is in [kit/README.md](kit/README.md). `kit/audio/make_sfx.py` synthesises a set of sound effects and a music bed, so a new video has sound without any licensed audio.
+
+Start a new video with the kit already wired in:
+
+```bash
+npm run new -- my-video      # creates videos/my-video from templates/starter
+npm run kit:sync             # after editing kit/, refresh the copy inside each video
+npm run check:all            # hyperframes check in every project
+```
+
+The four original videos are unchanged and do not use the kit.
+
+---
+
 ## Repository layout
 
 ```
 .
+├── kit/                      # Motion Kit: motion-kit.js, motion-kit.css, audio/make_sfx.py
+├── templates/starter/        # Skeleton used by `npm run new`
+├── scripts/                  # new-video, sync-kit, run-in-all-projects
 ├── videos/
+│   ├── motion-kit-showcase/  # Tour of the kit (kit/ is a synced copy; sfx/ and soundtrack are generated)
 │   ├── dissonance-demo/      # Hackathon demo + procedural soundtrack (audio/make_music.py)
 │   ├── hi-protein-promo/     # Product walkthrough (source/ holds the original logo artwork)
 │   ├── prakhar-promo/        # Portfolio video (src/ template + build step that inlines the map)
